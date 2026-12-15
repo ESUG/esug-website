@@ -1,9 +1,11 @@
 // Companies using Smalltalk, shown on the "Companies" page.
 //
 // Source: https://esug.org/companies.html. That page embeds an ApptiveGrid
-// page listing the companies registered through its "New Company" form;
-// `currentCompanies` is a snapshot of that list (November 2026), so new
-// submissions only show up here once this file is updated.
+// page listing the companies registered through its "New Company" form.
+// `currentCompanies` is a snapshot of that list (14 December 2026), taken
+// from the grid's API and passed through app/utils/companies-from-grid.js.
+// It is what the page shows offline, or until the app has read the grid's
+// latest list (app/services/remote-content.js).
 // `oldCompanies` are the page's "old entries" (Pillar source
 // companies.pillar in https://github.com/ESUG/esug.github.io), grouped by
 // country. They have not been reviewed yet: many of these companies
@@ -16,86 +18,107 @@ export const currentCompanies = [
   {
     name: 'adesso insurance solutions GmbH',
     url: 'https://www.adesso-insure.de/',
+    dialects: ['VisualWorks'],
   },
   {
     name: 'Agistral',
     url: 'https://agistral.ch',
+    dialects: [],
   },
   {
     name: 'ApptiveGrid GmbH',
     url: 'http://www.apptivegrid.de',
+    dialects: ['Pharo'],
   },
   {
     name: 'Audacis',
     url: 'https://all-objects-all-the-time.st/',
+    dialects: ['Pharo'],
   },
   {
     name: 'Base.golf',
     url: 'https://base.golf',
+    dialects: ['Pharo'],
   },
   {
     name: 'Berger-Levrault',
     url: 'http://www.berger-levrault.com/',
+    dialects: ['Pharo'],
   },
   {
     name: 'Computas AS',
     url: 'http://computas.com',
+    dialects: [],
   },
   {
     name: 'Inspired.org',
     url: 'https://www.inspired.org',
+    dialects: ['GemStone', 'Pharo', 'VAST'],
   },
   {
     name: 'Lifeware',
     url: 'https://www.lifeware.ch/',
+    dialects: ['Pharo', 'GemStone'],
   },
   {
     name: 'MetaCase',
     url: 'https://metacase.com/',
+    dialects: ['VisualWorks'],
   },
   {
     name: 'mindclue GmbH',
     url: 'https://www.mindclue.ch/',
+    dialects: ['Pharo', 'GemStone'],
   },
   {
     name: 'Modelligent GmbH',
     url: 'https://modelligent.com',
+    dialects: ['Pharo', 'VAST'],
   },
   {
     name: 'mutabiT',
     url: 'https://mutabit.com',
+    dialects: ['Pharo'],
   },
   {
     name: 'Natural Software Services SL',
     url: 'http://natural-software.eu',
+    dialects: ['VAST'],
   },
   {
     name: 'Nootrix',
     url: 'https://plc3000.com',
+    dialects: ['Pharo'],
   },
   {
     name: 'Orderflow',
     url: 'https://www.orderflow.be',
+    dialects: ['Pharo', 'GemStone'],
   },
   {
     name: 'Projector Software GmbH',
     url: 'https://projector.de',
+    dialects: ['Pharo', 'VAST'],
   },
   {
     name: 'Spesenfuchs GmbH',
     url: 'https://spesenfuchs.de',
+    dialects: ['Pharo'],
   },
   {
     name: 'Stel it',
     url: 'https://stel-it.nl',
+    dialects: ['Pharo'],
   },
   {
     name: 'The Hokus Platform SàRL',
     url: 'https://www.thehokusplatform.com',
+    dialects: [],
   },
   {
     name: 'Zweidenker GmbH',
     url: 'http://zweidenker.de',
+    dialects: ['Pharo'],
   },
 ];
 

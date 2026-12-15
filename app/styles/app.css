@@ -1488,6 +1488,22 @@ a.conference-year-tile:focus-visible {
   color: var(--esug-text);
 }
 
+/* The Smalltalk dialects a registered company uses. */
+.company-dialects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.375rem;
+}
+
+.company-dialect {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--esug-blue-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 /* Chapters and the bottom tab bar (app/components/chapter-tab-bar.gjs) */
 
 .app-content-with-tab-bar {

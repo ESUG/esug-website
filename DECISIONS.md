@@ -3,6 +3,19 @@
 Decisions about what the app does and does not include, and why. Newest
 entries go at the top.
 
+## 2026-12-14: The Companies page reads its list from ApptiveGrid, without logos, sponsors or a map
+
+**Context:** The registered companies were a snapshot of ESUG's ApptiveGrid "Companies" grid, so new submissions only
+showed up after a code change. The grid's API also gives each company's Smalltalk dialects, logo, location, sponsor flag
+and date added.
+
+**Decision:** The page reads the grid each time it is visited and keeps a bundled snapshot for offline use. It shows
+each company's dialects. It does not show logos, the sponsor flag, a map of locations or the date added.
+
+**Reason:** Companies registering through the "New Company" form should appear without a new release. Logos are images
+hosted elsewhere that would be missing offline, and 7 of the 21 companies have none; only 12 have a location, and none
+has a country; the sponsor flag is set for two companies and its meaning on this page is unclear.
+
 ## 2026-12-06: IWST papers are included in the Presentation Archive search
 
 **Context:** The Presentation Archive search listed only main-conference talks (see 2026-12-03), so the 168 papers of the

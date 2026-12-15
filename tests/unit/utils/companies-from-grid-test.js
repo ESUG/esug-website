@@ -1,0 +1,66 @@
+import { module, test } from 'qunit';
+import companiesFromGrid from 'esug-2027-app/utils/companies-from-grid';
+
+function entity(fields) {
+  return {
+    status: 'Added to Website',
+    company_name: 'Acme',
+    url: 'https://acme.example',
+    smalltalk_dialect: [],
+    ...fields,
+  };
+}
+
+module('Unit | Utility | companies-from-grid', function () {
+  test('it lists published companies by name, ignoring case', function (assert) {
+    const companies = companiesFromGrid([
+      entity({ company_name: 'Zweidenker GmbH' }),
+      entity({ company_name: 'adesso insurance solutions GmbH' }),
+      entity({ company_name: 'Not yet', status: 'New' }),
+      entity({ company_name: 'Berger-Levrault' }),
+    ]);
+
+    assert.deepEqual(
+      companies.map((company) => company.name),
+      ['adesso insurance solutions GmbH', 'Berger-Levrault', 'Zweidenker GmbH'],
+    );
+  });
+
+  test('it trims names and leaves out entries without a name', function (assert) {
+    const companies = companiesFromGrid([entity({ company_name: 'Lifeware ' }), entity({ company_name: '  ' })]);
+
+    assert.deepEqual(
+      companies.map((company) => company.name),
+      ['Lifeware'],
+    );
+  });
+
+  test('it keeps http(s) links only, with the scheme in lower case', function (assert) {
+    const companies = companiesFromGrid([
+      entity({ company_name: 'A', url: 'HTTPS://spesenfuchs.de' }),
+      entity({ company_name: 'B', url: 'http://zweidenker.de' }),
+      entity({ company_name: 'C', url: 'javascript:alert(1)' }),
+      entity({ company_name: 'D', url: 'www.example.com' }),
+      entity({ company_name: 'E', url: null }),
+    ]);
+
+    assert.deepEqual(
+      companies.map((company) => company.url),
+      ['https://spesenfuchs.de', 'http://zweidenker.de', null, null, null],
+    );
+  });
+
+  test('it keeps known dialect names only', function (assert) {
+    const [company] = companiesFromGrid([
+      entity({ smalltalk_dialect: ['Pharo', 'We can not make this public', 'GemStone'] }),
+    ]);
+
+    assert.deepEqual(company.dialects, ['Pharo', 'GemStone']);
+  });
+
+  test('it returns null when there is nothing to list', function (assert) {
+    assert.strictEqual(companiesFromGrid(undefined), null);
+    assert.strictEqual(companiesFromGrid([]), null);
+    assert.strictEqual(companiesFromGrid([entity({ status: 'New' })]), null);
+  });
+});

@@ -35,6 +35,15 @@ export default defineConfig({
       extensions,
     }),
   ],
+  server: {
+    // The Companies page reads ESUG's ApptiveGrid grid through the site's
+    // own origin, because ApptiveGrid sends no CORS headers. CloudFront does
+    // this on the hosted site (infra/cloudfront.tf); the dev server does it
+    // here (app/services/remote-content.js).
+    proxy: {
+      '/api/a/': { target: 'https://app.apptivegrid.de', changeOrigin: true },
+    },
+  },
   build: {
     // Embroider's classic-app compatibility mode (classicEmberSupport())
     // registers every module under app/ into a single entrypoint chunk for

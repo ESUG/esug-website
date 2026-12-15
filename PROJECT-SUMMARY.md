@@ -923,3 +923,29 @@ Process" (Guillermo Polito), which now have a `speaker`.
 Before, every session without a speaker was italic, so talks with a talk page but no known speaker (ESUG 2017's
 Welcome, Bloc new hands-on, Dimensional Analysis; ESUG 2016's Pharo Update and Pillar talk) looked like half a break.
 A session linking to an external page instead (e.g. "Show Us Your Project") keeps the italic link style.
+
+## Companies list read from ApptiveGrid
+
+The Companies page's "Registered Companies" now show ESUG's ApptiveGrid "Companies" grid (the list esug.org's
+companies page embeds), the same way the Conference Program page shows the website's program:
+
+- `currentCompanies` in `app/data/companies.js` is a snapshot of the grid (14 December 2026, 21 companies), shown
+  offline and until the grid has answered. Each company now has `dialects` besides `name` and `url`.
+- `app/utils/companies-from-grid.js` turns the grid's entities into that shape, for the snapshot and the live list
+  alike: only "Added to Website" entries, trimmed names, http(s) links only (scheme in lower case), known dialect names
+  only (the grid's dialect field also holds free text such as "We can not make this public"), sorted by name. An empty
+  or invalid answer keeps the list already shown.
+- `remoteContent.refreshCompanies()` (`app/services/remote-content.js`) reads the grid on every visit to the page
+  (`app/routes/companies.js`). The page shows each company's dialects as small labels (`.company-dialects`,
+  `.company-dialect`).
+- ApptiveGrid sends no CORS headers, so neither the website nor the native apps (`https://localhost`) can read
+  `app.apptivegrid.de` directly. The app reads the grid's path on its own site instead: `infra/cloudfront.tf` adds
+  ApptiveGrid as a second origin and a cache behavior for that one exact path (not cached, query string passed on,
+  `SimpleCORS` headers), and `vite.config.mjs` proxies `/api/a/` to ApptiveGrid for the dev server. Until the Terraform
+  change is applied, the hosted site answers that path with `index.html`, which fails as invalid JSON, so the page keeps
+  the snapshot.
+- Tests: `tests/unit/utils/companies-from-grid-test.js`, four companies tests in
+  `tests/unit/services/remote-content-test.js`, `tests/acceptance/companies-test.js`, and `stubCompaniesGrid` in
+  `tests/helpers/remote-content.js`.
+
+The app only reads a public list, so the App Store answer stays "Data Not Collected".

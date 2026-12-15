@@ -4,6 +4,8 @@ import { Capacitor } from '@capacitor/core';
 import { waitForPromise } from '@ember/test-waiters';
 import config from 'esug-2027-app/config/environment';
 import program2027Preview from '../data/program-2027-preview';
+import { currentCompanies } from '../data/companies';
+import companiesFromGrid from '../utils/companies-from-grid';
 
 // Content that can change after the app is in the stores, such as the
 // conference program, published at the end of May. Each item is read from
@@ -14,9 +16,18 @@ import program2027Preview from '../data/program-2027-preview';
 //
 // The web build reads its own origin's data folder. The native apps read the
 // hosted website's, because their own copy of public/ is frozen at build time.
-const BASE_URL = Capacitor.isNativePlatform()
-  ? 'https://d1rvuwcoi81v4t.cloudfront.net/data/'
-  : `${config.rootURL}data/`;
+const SITE_URL = Capacitor.isNativePlatform() ? 'https://d1rvuwcoi81v4t.cloudfront.net/' : config.rootURL;
+const BASE_URL = `${SITE_URL}data/`;
+
+// The list of companies using Smalltalk is ESUG's ApptiveGrid "Companies"
+// grid (the one esug.org/companies.html embeds). ApptiveGrid sends no CORS
+// headers, so neither the website nor the native apps may read it from
+// app.apptivegrid.de directly. CloudFront passes this one path on to
+// ApptiveGrid and adds the headers (infra/cloudfront.tf); the dev server does
+// the same (vite.config.mjs).
+export const COMPANIES_GRID_PATH =
+  'api/a/6229d48b322a681a3a99ce35/6b1fb6cee353f36f9179baa9/BDOmRVrRfuAzfyGa0wk2MzubjFOjUzUblB0RZ0cU3clqVrSlMSh/grids/Cu4ouEgVOLM/entities';
+const COMPANIES_URL = `${SITE_URL}${COMPANIES_GRID_PATH}?layout=key&pageSize=300&pageIndex=1`;
 
 // A slow network shouldn't leave a request hanging; the bundled copy is
 // already on screen.
@@ -33,30 +44,56 @@ export default class RemoteContentService extends Service {
   // Whether program2027 came from the website rather than the app bundle.
   @tracked program2027IsRemote = false;
 
-  #program2027Request = null;
+  // Companies using Smalltalk: the grid's latest list, else the snapshot
+  // bundled in the app (currentCompanies in app/data/companies.js).
+  @tracked companies = currentCompanies;
+
+  // Whether companies came from the grid rather than the app bundle.
+  @tracked companiesIsRemote = false;
+
+  // Requests under way, by name.
+  #requests = new Map();
 
   // Reads the latest program in the background; the page shows the current
   // one meanwhile and updates when it arrives. Called on every visit to the
   // Conference Program page, so an app left open for days still picks up
   // changes. A request already under way is reused.
   refreshProgram2027() {
-    if (!this.#program2027Request) {
-      this.#program2027Request = waitForPromise(
-        this.#fetchJSON(`${BASE_URL}program-2027.json`)
-          .then((data) => {
-            if (isValidProgram(data?.days)) {
-              this.program2027 = data.days;
-              this.program2027IsRemote = true;
-            }
-          })
-          .catch(() => {
-            // Offline, not published, or not valid: keep what is shown.
-          })
-          .finally(() => (this.#program2027Request = null)),
+    return this.#refresh('program2027', `${BASE_URL}program-2027.json`, (data) => {
+      if (isValidProgram(data?.days)) {
+        this.program2027 = data.days;
+        this.program2027IsRemote = true;
+      }
+    });
+  }
+
+  // Like refreshProgram2027, for the Companies page.
+  refreshCompanies() {
+    return this.#refresh('companies', COMPANIES_URL, (data) => {
+      const companies = companiesFromGrid(data?.items);
+      if (companies) {
+        this.companies = companies;
+        this.companiesIsRemote = true;
+      }
+    });
+  }
+
+  #refresh(name, url, apply) {
+    if (!this.#requests.has(name)) {
+      this.#requests.set(
+        name,
+        waitForPromise(
+          this.#fetchJSON(url)
+            .then(apply)
+            .catch(() => {
+              // Offline, not published, or not valid: keep what is shown.
+            })
+            .finally(() => this.#requests.delete(name)),
+        ),
       );
     }
 
-    return this.#program2027Request;
+    return this.#requests.get(name);
   }
 
   // Like the archive service (app/services/archive.js), goes through
