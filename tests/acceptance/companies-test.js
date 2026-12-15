@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { visit } from '@ember/test-helpers';
+import { click, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'esug-2027-app/tests/helpers';
 import { currentCompanies } from 'esug-2027-app/data/companies';
 import { stubCompaniesGrid } from 'esug-2027-app/tests/helpers/remote-content';
@@ -15,6 +15,23 @@ module('Acceptance | companies', function (hooks) {
 
     assert.dom('.publication-card').exists({ count: currentCompanies.length });
     assert.dom('.publication-card .publication-title').hasText(currentCompanies[0].name);
+  });
+
+  test('the map shows the located companies and names those outside it', async function (assert) {
+    stubCompaniesGrid(this.owner, () => {
+      throw new TypeError('Failed to fetch');
+    });
+    await visit('/companies');
+
+    // 12 companies have a location: Base.golf is outside the map, and
+    // ApptiveGrid and Zweidenker (both in Cologne) share a dot.
+    assert.dom('.company-map-dot').exists({ count: 10 });
+    assert.dom('.company-map-dot-target[aria-label="ApptiveGrid GmbH, Zweidenker GmbH"]').exists();
+    assert.dom('.company-map figcaption').hasText('Not on this map: Base.golf.');
+
+    await click('.company-map-dot-target[aria-label="Lifeware"]');
+
+    assert.dom('#company-lifeware').hasClass('company-card-highlight');
   });
 
   test("online, the page lists the grid's companies with their dialects", async function (assert) {

@@ -4,6 +4,8 @@ import { service } from '@ember/service';
 import { on } from '@ember/modifier';
 import { oldCompanies, NEW_COMPANY_FORM_URL } from 'esug-2027-app/data/companies';
 import PageHero from '../components/page-hero';
+import CompanyMap from '../components/company-map';
+import { companyCardId } from '../utils/company-map';
 
 // The registered companies are the grid's latest list when the app could
 // read it, else the snapshot bundled in the app
@@ -12,6 +14,9 @@ import PageHero from '../components/page-hero';
 // Each company's logo sits on the left. Without a logo, or when it can't be
 // loaded (logos are hosted by ApptiveGrid, so not offline), the space stays
 // empty, so the company details still line up.
+//
+// Above the list, a map shows where the companies with a known location are
+// (app/components/company-map.gjs).
 
 export default class CompaniesTemplate extends Component {
   @service remoteContent;
@@ -35,9 +40,10 @@ export default class CompaniesTemplate extends Component {
       <a href={{NEW_COMPANY_FORM_URL}} class="registration-button" target="_blank" rel="noopener noreferrer">New Company</a>
 
       <h2 class="page-section-heading">Registered Companies</h2>
+      <CompanyMap @companies={{this.remoteContent.companies}} />
       <div class="publication-list">
         {{#each this.remoteContent.companies as |company|}}
-          <div class="publication-card company-card">
+          <div class="publication-card company-card" id={{companyCardId company.name}}>
             <div class="company-logo {{unless company.logo 'company-logo-missing'}}">
               {{#if company.logo}}
                 <img src={{company.logo}} alt="" loading="lazy" {{on "error" this.hideBrokenLogo}} />

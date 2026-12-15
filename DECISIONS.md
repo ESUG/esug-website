@@ -3,6 +3,21 @@
 Decisions about what the app does and does not include, and why. Newest
 entries go at the top.
 
+## 2026-12-15: The Companies page has a bundled map of Europe with the company locations
+
+**Context:** The grid gives a location for 12 of the 21 companies: 11 in Europe, from Mallorca to Oslo, and Base.golf in
+Argentina. The 2026-12-14 decision left out a map.
+
+**Decision:** Above the list, a map of Europe shows a dot for each company with a location; tapping a dot scrolls to
+the company's card and highlights it briefly. Companies in the same city share one dot. Companies located outside the
+map are named below it ("Not on this map: Base.golf."). The map is an outline drawn from Natural Earth data and bundled
+in the app, with no map library, map tiles or third-party map server. This replaces the map part of the 2026-12-14
+decision.
+
+**Reason:** The map works offline like the rest of the page, adds about 18 KB (compressed) to the app and keeps the App
+Store answer at "Data Not Collected". A Europe map keeps the European companies apart; a world map would crowd them
+into a corner for the sake of one company. An interactive map (zoom, streets) would need a third-party tile server.
+
 ## 2026-12-15: Company logos come from ApptiveGrid only, and are not bundled for offline use
 
 **Context:** The Companies page did not show logos (see 2026-12-14). The grid gives a small thumbnail (at most 256x64)

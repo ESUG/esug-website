@@ -75,6 +75,21 @@ module('Unit | Utility | companies-from-grid', function () {
     );
   });
 
+  test('it keeps locations with both coordinates in range, rounded to 4 decimals', function (assert) {
+    const companies = companiesFromGrid([
+      entity({ company_name: 'A', location: { lat: 50.93892239999999, lon: 6.933056199999999 } }),
+      entity({ company_name: 'B', location: null }),
+      entity({ company_name: 'C', location: { lat: 95, lon: 6 } }),
+      entity({ company_name: 'D', location: { lat: '50.9', lon: 6 } }),
+      entity({ company_name: 'E' }),
+    ]);
+
+    assert.deepEqual(
+      companies.map((company) => company.location),
+      [{ lat: 50.9389, lon: 6.9331 }, null, null, null, null],
+    );
+  });
+
   test('it returns null when there is nothing to list', function (assert) {
     assert.strictEqual(companiesFromGrid(undefined), null);
     assert.strictEqual(companiesFromGrid([]), null);
