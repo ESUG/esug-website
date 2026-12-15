@@ -54,7 +54,7 @@ export default [
     title: 'Accommodation',
     summary: `Where to stay during ESUG ${currentEdition.year}.`,
     date: '',
-    active: false,
+    active: true,
     routeName: 'accommodation',
     image: '/images/tiles/accommodation.jpg',
   },

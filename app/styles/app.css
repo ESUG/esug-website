@@ -1398,6 +1398,10 @@ a.conference-year-tile:focus-visible {
   margin: 1rem 0 0.5rem;
 }
 
+.hotel-important .page-subsection-heading:first-child {
+  margin-top: 0;
+}
+
 .hotel-booking-code {
   padding: 0.1rem 0.4rem;
   border: 1px solid var(--esug-border);

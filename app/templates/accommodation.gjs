@@ -10,10 +10,7 @@ import PageHero from '../components/page-hero';
     <p>
       Brussels has a wide choice of hotels, which you can find on the well-known hotel booking websites.
     </p>
-    <p>We have negotiated special conference rates at one hotel.</p>
-    <p class="page-notice">
-      More recommended hotels will be added here once confirmed.
-    </p>
+    <p>We have negotiated special conference rates at one hotel and a discount at another.</p>
 
     <section class="hotel">
       <h2 class="page-section-heading">Aparthotel Adagio Access Brussels Delta</h2>
@@ -39,7 +36,7 @@ import PageHero from '../components/page-hero';
         <figcaption>Imagery © Google</figcaption>
       </figure>
       <p>
-        The hotel has studios for up to 2 persons and up to 4 persons. See the
+        The hotel has studios for up to 2 or up to 4 persons. See the
         <a
           href="https://www.adagio-city.com/gb/hotel-B5M6-aparthotel-adagio-access-brussels-delta/index.shtml"
           class="talk-link"
@@ -82,7 +79,7 @@ import PageHero from '../components/page-hero';
       <h3 class="page-subsection-heading">Good to know</h3>
       <ul class="hotel-notes">
         <li class="hotel-note">
-          These are specifically negotiated rates. They cannot be combined with other discounts, such as the Accor ALL
+          These are specially negotiated rates. They cannot be combined with other discounts, such as the Accor ALL
           member discount.
         </li>
         <li class="hotel-note">
@@ -93,15 +90,6 @@ import PageHero from '../components/page-hero';
         </li>
       </ul>
       <div class="hotel-booking hotel-important">
-        <p>
-          Mention code
-          <strong class="hotel-booking-code">ESUG2027</strong>
-          when booking via
-          <a
-            href="mailto:HB5M6@adagio-city.com?subject=Reservation%20ESUG2027"
-            class="talk-link"
-          >HB5M6@adagio-city.com</a>.
-        </p>
         <h3 class="page-subsection-heading">Important</h3>
         <p>
           Reservations using code
@@ -112,6 +100,47 @@ import PageHero from '../components/page-hero';
             class="talk-link"
           >HB5M6@adagio-city.com</a>. Booking via the website or other channels is not possible for these conference
           rates.
+        </p>
+      </div>
+    </section>
+
+    <section class="hotel">
+      <h2 class="page-section-heading">Motel One Brussels</h2>
+      <p class="hotel-address">
+        Address: Rue Royale/Koningsstraat 120, 1000 Brussels
+      </p>
+      <p>
+        <a
+          href="https://www.motel-one.com/en/hotels/brussels/hotel-brussels/"
+          class="talk-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Motel One Brussels</a>
+        is a partner hotel with a 10% discount for ESUG participants.
+      </p>
+      <p>
+        The hotel is located in the centre of Brussels, close to the Parc/Park metro station, where metro line 5 brings you
+        to the VUB campus. See the map below or open
+        <a
+          href="https://www.google.com/maps/place/Motel+One+Brussels/@50.8473796,4.3629197,686m/data=!3m2!1e3!5s0x47c3c37e3f1f36e7:0xdb0ddafceae37a2d!4m9!3m8!1s0x47c3c37e3f1f4125:0xf9f7deeb536f474e!5m2!4m1!1i2!8m2!3d50.8486877!4d4.3631311!16s%2Fg%2F11b620fl0t?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D"
+          class="talk-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Google Maps</a>.
+      </p>
+      <figure class="hotel-map">
+        <img
+          src="/images/maps/motel-one-brussels.jpg"
+          alt="Satellite map showing the walking route from Motel One Brussels along Rue Royale to the Parc metro station"
+          loading="lazy"
+        />
+        <figcaption>Imagery © Google</figcaption>
+      </figure>
+      <div class="hotel-booking">
+        <p>
+          Use the
+          <strong class="hotel-booking-code">ESUG2027</strong>
+          promo code when booking a room.
         </p>
       </div>
     </section>
