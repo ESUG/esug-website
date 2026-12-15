@@ -58,6 +58,23 @@ module('Unit | Utility | companies-from-grid', function () {
     assert.deepEqual(company.dialects, ['Pharo', 'GemStone']);
   });
 
+  test("it takes the first logo's small thumbnail, if it is http(s)", function (assert) {
+    const companies = companiesFromGrid([
+      entity({
+        company_name: 'A',
+        logo: [{ smallThumbnail: 'https://s3.example/a' }, { smallThumbnail: 'https://s3.example/b' }],
+      }),
+      entity({ company_name: 'B', logo: [] }),
+      entity({ company_name: 'C', logo: [{ smallThumbnail: 'data:image/png;base64,AAAA' }] }),
+      entity({ company_name: 'D' }),
+    ]);
+
+    assert.deepEqual(
+      companies.map((company) => company.logo),
+      ['https://s3.example/a', null, null, null],
+    );
+  });
+
   test('it returns null when there is nothing to list', function (assert) {
     assert.strictEqual(companiesFromGrid(undefined), null);
     assert.strictEqual(companiesFromGrid([]), null);

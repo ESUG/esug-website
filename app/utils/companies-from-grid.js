@@ -1,5 +1,5 @@
 // Turns the entities of ESUG's ApptiveGrid "Companies" grid into the list the
-// Companies page shows: [{ name, url, dialects }], sorted by name. The grid
+// Companies page shows: [{ name, url, dialects, logo }], sorted by name. The grid
 // is filled in by the companies themselves through the "New Company" form,
 // so its values are checked rather than trusted:
 //
@@ -8,7 +8,9 @@
 // - a URL is kept only if it is http(s), with the scheme in lower case (the
 //   grid has "HTTPS://..."), so the page never links to anything else;
 // - only known dialect names are kept, since the dialect field also holds
-//   free text such as "We can not make this public".
+//   free text such as "We can not make this public";
+// - logo is the URL of the first logo's small thumbnail (at most 256x64,
+//   hosted by ApptiveGrid), if it is http(s), else null.
 //
 // Returns null when there is nothing usable, so the caller keeps the list it
 // already shows (app/services/remote-content.js).
@@ -42,6 +44,7 @@ export default function companiesFromGrid(items) {
       dialects: Array.isArray(item.smalltalk_dialect)
         ? item.smalltalk_dialect.filter((dialect) => KNOWN_DIALECTS.includes(dialect))
         : [],
+      logo: webUrl(Array.isArray(item.logo) ? item.logo[0]?.smallThumbnail : null),
     }))
     .filter((company) => company.name !== '')
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));

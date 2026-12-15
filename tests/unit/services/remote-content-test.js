@@ -73,7 +73,7 @@ module('Unit | Service | remote-content', function (hooks) {
     await remoteContent.refreshCompanies();
 
     assert.deepEqual(remoteContent.companies, [
-      { name: 'New Company', url: 'https://new.example', dialects: ['Pharo'] },
+      { name: 'New Company', url: 'https://new.example', dialects: ['Pharo'], logo: null },
     ]);
     assert.true(remoteContent.companiesIsRemote);
   });

@@ -1488,6 +1488,48 @@ a.conference-year-tile:focus-visible {
   color: var(--esug-text);
 }
 
+/* A registered company: its logo on the left, its details on the right. */
+.company-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.company-details {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Logos are mostly wide wordmarks (at most 256x64), so the box is wide too
+   and the logo is scaled to fit inside it. */
+.company-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.company-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* No logo, or it could not be loaded: the space stays empty, so the
+   details line up with those of companies that have a logo. */
+.company-logo-missing {
+  background: none;
+}
+
+.company-logo-missing img {
+  display: none;
+}
+
 /* The Smalltalk dialects a registered company uses. */
 .company-dialects {
   display: flex;

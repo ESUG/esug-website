@@ -3,6 +3,18 @@
 Decisions about what the app does and does not include, and why. Newest
 entries go at the top.
 
+## 2026-12-15: Company logos come from ApptiveGrid only, and are not bundled for offline use
+
+**Context:** The Companies page did not show logos (see 2026-12-14). The grid gives a small thumbnail (at most 256x64)
+for 14 of the 21 companies, hosted by ApptiveGrid.
+
+**Decision:** Each company's small thumbnail is shown on the left of its details, in a 96x48 box. The logos are not
+bundled in the app: offline, or for a company without a logo, the box stays empty (no initial or other placeholder), so
+the details still line up. This replaces the logo part of the 2026-12-14 decision.
+
+**Reason:** Logos make the list easier to scan. Keeping them in ApptiveGrid only means companies manage their own logo
+and the app needs no new release when one changes.
+
 ## 2026-12-14: The Companies page reads its list from ApptiveGrid, without logos, sponsors or a map
 
 **Context:** The registered companies were a snapshot of ESUG's ApptiveGrid "Companies" grid, so new submissions only

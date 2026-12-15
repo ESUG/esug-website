@@ -25,14 +25,19 @@ module('Acceptance | companies', function (hooks) {
           company_name: 'New Company',
           url: 'https://new.example',
           smalltalk_dialect: ['Pharo', 'GemStone'],
+          logo: [{ smallThumbnail: 'https://s3.example/logo' }],
         },
+        { status: 'Added to Website', company_name: 'Other Company', url: 'https://other.example' },
       ],
     }));
     await visit('/companies');
 
-    assert.dom('.publication-card').exists({ count: 1 });
-    assert.dom('.publication-card .publication-title').hasText('New Company');
-    assert.dom('.publication-card .publication-url a').hasAttribute('href', 'https://new.example');
-    assert.dom('.publication-card .company-dialect').exists({ count: 2 });
+    assert.dom('.publication-card').exists({ count: 2 });
+    assert.dom('.publication-card:first-child .publication-title').hasText('New Company');
+    assert.dom('.publication-card:first-child .publication-url a').hasAttribute('href', 'https://new.example');
+    assert.dom('.publication-card:first-child .company-dialect').exists({ count: 2 });
+    assert.dom('.publication-card:first-child .company-logo img').hasAttribute('src', 'https://s3.example/logo');
+    assert.dom('.publication-card:last-child .company-logo').hasClass('company-logo-missing');
+    assert.dom('.publication-card:last-child .company-logo img').doesNotExist();
   });
 });

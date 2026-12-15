@@ -1,14 +1,24 @@
 import { pageTitle } from 'ember-page-title';
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
+import { on } from '@ember/modifier';
 import { oldCompanies, NEW_COMPANY_FORM_URL } from 'esug-2027-app/data/companies';
 import PageHero from '../components/page-hero';
 
 // The registered companies are the grid's latest list when the app could
 // read it, else the snapshot bundled in the app
 // (app/services/remote-content.js).
+//
+// Each company's logo sits on the left. Without a logo, or when it can't be
+// loaded (logos are hosted by ApptiveGrid, so not offline), the space stays
+// empty, so the company details still line up.
+
 export default class CompaniesTemplate extends Component {
   @service remoteContent;
+
+  hideBrokenLogo = (event) => {
+    event.target.closest('.company-logo')?.classList.add('company-logo-missing');
+  };
 
   <template>
     {{pageTitle "Companies"}}
@@ -27,20 +37,32 @@ export default class CompaniesTemplate extends Component {
       <h2 class="page-section-heading">Registered Companies</h2>
       <div class="publication-list">
         {{#each this.remoteContent.companies as |company|}}
-          <div class="publication-card">
-            <p class="publication-title">{{company.name}}</p>
-            {{#if company.url}}
-              <p class="publication-url">
-                <a href={{company.url}} class="talk-link" target="_blank" rel="noopener noreferrer">{{company.url}}</a>
-              </p>
-            {{/if}}
-            {{#if company.dialects.length}}
-              <p class="company-dialects">
-                {{#each company.dialects as |dialect|}}
-                  <span class="company-dialect">{{dialect}}</span>
-                {{/each}}
-              </p>
-            {{/if}}
+          <div class="publication-card company-card">
+            <div class="company-logo {{unless company.logo 'company-logo-missing'}}">
+              {{#if company.logo}}
+                <img src={{company.logo}} alt="" loading="lazy" {{on "error" this.hideBrokenLogo}} />
+              {{/if}}
+            </div>
+            <div class="company-details">
+              <p class="publication-title">{{company.name}}</p>
+              {{#if company.url}}
+                <p class="publication-url">
+                  <a
+                    href={{company.url}}
+                    class="talk-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{company.url}}</a>
+                </p>
+              {{/if}}
+              {{#if company.dialects.length}}
+                <p class="company-dialects">
+                  {{#each company.dialects as |dialect|}}
+                    <span class="company-dialect">{{dialect}}</span>
+                  {{/each}}
+                </p>
+              {{/if}}
+            </div>
           </div>
         {{/each}}
       </div>

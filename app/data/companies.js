@@ -4,6 +4,8 @@
 // page listing the companies registered through its "New Company" form.
 // `currentCompanies` is a snapshot of that list (14 December 2026), taken
 // from the grid's API and passed through app/utils/companies-from-grid.js.
+// Logos are the grid's small thumbnails, hosted by ApptiveGrid, so they only
+// show when the device is online.
 // It is what the page shows offline, or until the app has read the grid's
 // latest list (app/services/remote-content.js).
 // `oldCompanies` are the page's "old entries" (Pillar source
@@ -19,106 +21,127 @@ export const currentCompanies = [
     name: 'adesso insurance solutions GmbH',
     url: 'https://www.adesso-insure.de/',
     dialects: ['VisualWorks'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/ae16706b-cdd4-49ab-b6dd-fba14f1d951f',
   },
   {
     name: 'Agistral',
     url: 'https://agistral.ch',
     dialects: [],
+    logo: null,
   },
   {
     name: 'ApptiveGrid GmbH',
     url: 'http://www.apptivegrid.de',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/f8e56f0b-9bda-462e-ba57-c9a321994be6',
   },
   {
     name: 'Audacis',
     url: 'https://all-objects-all-the-time.st/',
     dialects: ['Pharo'],
+    logo: null,
   },
   {
     name: 'Base.golf',
     url: 'https://base.golf',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/9ee69a29-bb9a-4cc9-8554-ecf0e373a889',
   },
   {
     name: 'Berger-Levrault',
     url: 'http://www.berger-levrault.com/',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/9f1459ad-6942-4323-9466-6b45e9cc52bb',
   },
   {
     name: 'Computas AS',
     url: 'http://computas.com',
     dialects: [],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/a51f5862-ef4d-4d71-a57b-fbb32f5ebeac',
   },
   {
     name: 'Inspired.org',
     url: 'https://www.inspired.org',
     dialects: ['GemStone', 'Pharo', 'VAST'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/954e7675-e9d4-44d9-8385-39ef3cdf497d',
   },
   {
     name: 'Lifeware',
     url: 'https://www.lifeware.ch/',
     dialects: ['Pharo', 'GemStone'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/4ffa8d11-6560-4700-ac09-c2d28ae8b373',
   },
   {
     name: 'MetaCase',
     url: 'https://metacase.com/',
     dialects: ['VisualWorks'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/9f79ae26-1889-464f-9a3f-fb20a7ed1666',
   },
   {
     name: 'mindclue GmbH',
     url: 'https://www.mindclue.ch/',
     dialects: ['Pharo', 'GemStone'],
+    logo: null,
   },
   {
     name: 'Modelligent GmbH',
     url: 'https://modelligent.com',
     dialects: ['Pharo', 'VAST'],
+    logo: null,
   },
   {
     name: 'mutabiT',
     url: 'https://mutabit.com',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/89e895c4-b6cd-4884-8575-1bcd2a8eb934',
   },
   {
     name: 'Natural Software Services SL',
     url: 'http://natural-software.eu',
     dialects: ['VAST'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/c599373d-d32d-4700-a6e5-e28edab5fd31',
   },
   {
     name: 'Nootrix',
     url: 'https://plc3000.com',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/51210cce-29cb-4c9c-bb93-d69f2b99687e',
   },
   {
     name: 'Orderflow',
     url: 'https://www.orderflow.be',
     dialects: ['Pharo', 'GemStone'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/8e321f00-f779-47b5-ad01-8424356df954',
   },
   {
     name: 'Projector Software GmbH',
     url: 'https://projector.de',
     dialects: ['Pharo', 'VAST'],
+    logo: null,
   },
   {
     name: 'Spesenfuchs GmbH',
     url: 'https://spesenfuchs.de',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/c42636cb-3f32-4fe4-a7c6-1b12204aba43',
   },
   {
     name: 'Stel it',
     url: 'https://stel-it.nl',
     dialects: ['Pharo'],
+    logo: null,
   },
   {
     name: 'The Hokus Platform SàRL',
     url: 'https://www.thehokusplatform.com',
     dialects: [],
+    logo: null,
   },
   {
     name: 'Zweidenker GmbH',
     url: 'http://zweidenker.de',
     dialects: ['Pharo'],
+    logo: 'https://apptiveattachmentsprod-apptiveattachmentbucket-1g9k6859i00z1.s3.eu-central-1.amazonaws.com/488ac4d9-eb5a-4070-842e-2f146f12da74',
   },
 ];
 

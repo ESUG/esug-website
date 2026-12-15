@@ -938,6 +938,11 @@ companies page embeds), the same way the Conference Program page shows the websi
 - `remoteContent.refreshCompanies()` (`app/services/remote-content.js`) reads the grid on every visit to the page
   (`app/routes/companies.js`). The page shows each company's dialects as small labels (`.company-dialects`,
   `.company-dialect`).
+- Each company shows its logo on the left (`.company-card`, `.company-logo`): the grid's `smallThumbnail` of its first
+  logo, kept as `logo` (http(s) only, else null), loaded from ApptiveGrid's S3 bucket. The snapshot holds those URLs
+  too, but the images are not bundled (DECISIONS.md, 2026-12-15): without a logo, or when it can't be loaded (offline),
+  the box gets `.company-logo-missing` and stays empty, so the details still line up. Zweidenker's logo is white on a
+  transparent background, so it shows as an empty white box until they upload a dark version.
 - ApptiveGrid sends no CORS headers, so neither the website nor the native apps (`https://localhost`) can read
   `app.apptivegrid.de` directly. The app reads the grid's path on its own site instead: `infra/cloudfront.tf` adds
   ApptiveGrid as a second origin and a cache behavior for that one exact path (not cached, query string passed on,
