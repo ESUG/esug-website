@@ -26,7 +26,7 @@ import PageHero from '../components/page-hero';
     </p>
     <p>
       Please refer to the
-      <a href="https://isloop.pharo.org/" class="talk-link" target="_blank" rel="noopener noreferrer">isLoop website</a>
+      <a href="https://isloop.pharo.org/2027-brussels/" class="talk-link" target="_blank" rel="noopener noreferrer">isLoop website</a>
       for information on the summer school.
     </p>
 
