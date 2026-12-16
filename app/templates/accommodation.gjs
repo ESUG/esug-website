@@ -136,10 +136,20 @@ import PageHero from '../components/page-hero';
         />
         <figcaption>Imagery © Google</figcaption>
       </figure>
-      <div class="hotel-booking">
+      <h3 class="page-subsection-heading">Good to know</h3>
+      <ul class="hotel-notes">
+        <li class="hotel-note">
+          The code is valid for stays between 2 and 9 July 2027.
+        </li>
+        <li class="hotel-note">
+          The cancellation policy applies up to 30 days before arrival.
+        </li>
+      </ul>
+      <div class="hotel-booking hotel-important">
+        <h3 class="page-subsection-heading">Important</h3>
         <p>
           Use the
-          <strong class="hotel-booking-code">ESUG2027</strong>
+          <strong class="hotel-booking-code">ESUG27</strong>
           promo code when booking a room.
         </p>
       </div>
