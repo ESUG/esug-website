@@ -14,9 +14,9 @@ function awardTile() {
 module('Acceptance | award', function (hooks) {
   setupApplicationTest(hooks);
 
-  module('before 1 June 2027', function (hooks) {
+  module('before 1 March 2027', function (hooks) {
     hooks.beforeEach(function () {
-      setToday(this.owner, new Date(2027, 4, 31, 23, 59, 59, 999));
+      setToday(this.owner, new Date(2027, 1, 28, 23, 59, 59, 999));
     });
 
     test('the page says submission is not open and the button is disabled', async function (assert) {
@@ -32,14 +32,14 @@ module('Acceptance | award', function (hooks) {
       await visit('/');
 
       assert.dom(awardTile()).hasClass('home-tile-active');
-      assert.dom('.home-tile-date', awardTile()).hasText('Submission open on 1 June 2027');
+      assert.dom('.home-tile-date', awardTile()).hasText('Submission open on 1 March 2027');
       assert.dom('.home-tile-badge', awardTile()).doesNotExist();
     });
   });
 
-  module('from 1 June 2027 (submission is open)', function () {
+  module('from 1 March 2027 (submission is open)', function () {
     test('the page has an enabled button and no notice', async function (assert) {
-      setToday(this.owner, new Date(2027, 5, 1, 0, 0, 0, 0));
+      setToday(this.owner, new Date(2027, 2, 1, 0, 0, 0, 0));
       await visit('/award');
 
       assert.dom('.page-notice').doesNotExist();
@@ -48,8 +48,8 @@ module('Acceptance | award', function (hooks) {
       assert.dom(SUBMIT_BUTTON).hasAttribute('href', SUBMISSION_URL);
     });
 
-    test('the button is still enabled on 2 July 2027', async function (assert) {
-      setToday(this.owner, new Date(2027, 6, 2, 23, 59, 59, 999));
+    test('the button is still enabled on 5 July 2027', async function (assert) {
+      setToday(this.owner, new Date(2027, 6, 5, 23, 59, 59, 999));
       await visit('/award');
 
       assert.dom('.page-notice').doesNotExist();
@@ -57,23 +57,23 @@ module('Acceptance | award', function (hooks) {
     });
 
     test('the tile shows the submission deadline', async function (assert) {
-      setToday(this.owner, new Date(2027, 5, 1, 0, 0, 0, 0));
+      setToday(this.owner, new Date(2027, 2, 1, 0, 0, 0, 0));
       await visit('/');
 
-      assert.dom('.home-tile-date', awardTile()).hasText('Submission deadline: 2 July 2027');
+      assert.dom('.home-tile-date', awardTile()).hasText('Submission deadline: 5 July 2027');
     });
 
-    test('the tile still shows the submission deadline on 2 July 2027', async function (assert) {
-      setToday(this.owner, new Date(2027, 6, 2, 23, 59, 59, 999));
+    test('the tile still shows the submission deadline on 5 July 2027', async function (assert) {
+      setToday(this.owner, new Date(2027, 6, 5, 23, 59, 59, 999));
       await visit('/');
 
-      assert.dom('.home-tile-date', awardTile()).hasText('Submission deadline: 2 July 2027');
+      assert.dom('.home-tile-date', awardTile()).hasText('Submission deadline: 5 July 2027');
     });
   });
 
-  module('from 3 July 2027 (submission is closed)', function (hooks) {
+  module('from 6 July 2027 (submission is closed)', function (hooks) {
     hooks.beforeEach(function () {
-      setToday(this.owner, new Date(2027, 6, 3, 0, 0, 0, 0));
+      setToday(this.owner, new Date(2027, 6, 6, 0, 0, 0, 0));
     });
 
     test('the page says submission is closed and has no button', async function (assert) {

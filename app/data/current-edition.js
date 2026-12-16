@@ -26,8 +26,8 @@ export default {
   submissionDeadline: '2027-05-01',
   // Technology Award Competition (app/utils/award-phase.js): submission
   // opens on awardSubmissionOpens and closes after awardSubmissionDeadline.
-  awardSubmissionOpens: '2027-06-01',
-  awardSubmissionDeadline: '2027-07-02',
+  awardSubmissionOpens: '2027-03-01',
+  awardSubmissionDeadline: '2027-07-05',
   // Show Us Your Project (app/utils/showcase-phase.js): demo registration
   // opens on showcaseOpens and closes after showcaseDeadline.
   showcaseOpens: '2027-06-01',

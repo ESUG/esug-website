@@ -83,7 +83,7 @@ export default class AwardTemplate extends Component {
       </div>
 
       <section class="registration-tier award-submission">
-        <p class="registration-tier-deadline">Submission deadline: 2 July 2027</p>
+        <p class="registration-tier-deadline">Submission deadline: 5 July 2027</p>
         {{#if this.isNotOpen}}
           <a class="registration-button" role="link" aria-disabled="true">Submit now</a>
         {{else if this.isOpen}}

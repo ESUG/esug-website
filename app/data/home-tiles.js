@@ -124,7 +124,7 @@ export default [
     id: 'award',
     title: 'Technology Award Competition',
     summary: "Compete for ESUG's Innovation Technology Award.",
-    date: `Submission deadline: 2 July ${currentEdition.year}`,
+    date: `Submission deadline: 5 July ${currentEdition.year}`,
     active: true,
     routeName: 'award',
     image: '/images/tiles/award.jpg',
@@ -132,7 +132,7 @@ export default [
     schedule(today) {
       switch (awardPhase(today)) {
         case 'not-open':
-          return { date: `Submission open on 1 June ${currentEdition.year}` };
+          return { date: `Submission open on 1 March ${currentEdition.year}` };
         case 'closed':
           return { date: 'Submission is closed' };
         default:
