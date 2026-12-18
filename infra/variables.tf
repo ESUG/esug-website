@@ -13,7 +13,7 @@ variable "project_name" {
 variable "github_repo" {
   description = "GitHub repo allowed to assume the deploy role, as \"owner/repo\"."
   type        = string
-  default     = "koendehondt/esug-2027-app"
+  default     = "ESUG/esug-website"
 }
 
 variable "github_branch" {
@@ -48,5 +48,5 @@ variable "github_oidc_subject" {
     using these same IDs, so this value should NOT need to change.
   EOT
   type    = string
-  default = "repo:koendehondt@753271/esug-2027-app@1330511181:ref:refs/heads/main"
+  default = "repo:ESUG@35687165/esug-website@1330511181:ref:refs/heads/main"
 }
