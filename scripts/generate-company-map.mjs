@@ -1,13 +1,13 @@
-// Generates app/data/company-map.js: the outline map of Europe behind the
+// Generates app/data/company-map.js: the outline world map behind the
 // company locations on the Companies page. Run it again only to change the
 // map's area or detail:
 //
 //   npm run generate:company-map
 //
 // The land and country borders come from Natural Earth (public domain), at
-// 1:50m scale, through the world-atlas package. The map uses a plain
+// 1:110m scale, through the world-atlas package. The map uses a plain
 // Mercator projection, so the app can place a company's dot with the same
-// formula (app/utils/company-map-position.js) without a map library.
+// formula (app/utils/company-map.js) without a map library.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,39 +16,31 @@ import { feature, mesh } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
 
-// The area shown, in degrees: from Portugal to Finland's west coast and from
-// southern Spain to southern Norway, where the registered companies are.
-// Companies outside it are listed below the map instead.
-const WEST = -10;
-const EAST = 25;
-const SOUTH = 37.5;
-const NORTH = 61.5;
+// The latitudes shown, in degrees: all inhabited land, without Antarctica and
+// the far north, which Mercator would blow up. All longitudes are shown.
+const SOUTH = -56;
+const NORTH = 76;
 
 // The map's width in SVG units; its height follows from the projection.
 const WIDTH = 600;
 
-const world = JSON.parse(readFileSync(require.resolve('world-atlas/countries-50m.json'), 'utf8'));
+const world = JSON.parse(readFileSync(require.resolve('world-atlas/countries-110m.json'), 'utf8'));
 const land = feature(world, world.objects.land);
 const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
 
-const corners = {
-  type: 'MultiPoint',
-  coordinates: [
-    [WEST, SOUTH],
-    [EAST, NORTH],
-  ],
-};
-const projection = geoMercator().fitWidth(WIDTH, corners);
-const [, top] = projection([WEST, NORTH]);
-const [, bottom] = projection([WEST, SOUTH]);
-projection.translate([projection.translate()[0], projection.translate()[1] - top]);
+const projection = geoMercator()
+  .scale(WIDTH / (2 * Math.PI))
+  .translate([WIDTH / 2, 0]);
+const [, top] = projection([0, NORTH]);
+const [, bottom] = projection([0, SOUTH]);
+projection.translate([WIDTH / 2, -top]);
 const height = Math.round(bottom - top);
 projection.clipExtent([
   [0, 0],
   [WIDTH, height],
 ]);
 
-const path = geoPath(projection).digits(0);
+const path = geoPath(projection).digits(1);
 const round = (value) => Math.round(value * 1000) / 1000;
 
 const map = {
@@ -62,7 +54,7 @@ const map = {
 
 writeFileSync(
   new URL('../app/data/company-map.js', import.meta.url),
-  `// The outline map of Europe behind the company locations on the Companies
+  `// The outline world map behind the company locations on the Companies
 // page, in a Mercator projection: a point at longitude λ and latitude φ (in
 // radians) is at x = translate[0] + scale * λ and
 // y = translate[1] - scale * ln(tan(π/4 + φ/2)).

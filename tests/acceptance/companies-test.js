@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { click, visit } from '@ember/test-helpers';
+import { click, findAll, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'esug-2027-app/tests/helpers';
 import { currentCompanies } from 'esug-2027-app/data/companies';
 import { stubCompaniesGrid } from 'esug-2027-app/tests/helpers/remote-content';
@@ -17,19 +17,25 @@ module('Acceptance | companies', function (hooks) {
     assert.dom('.publication-card .publication-title').hasText(currentCompanies[0].name);
   });
 
-  test('the map shows the located companies and names those outside it', async function (assert) {
+  test('the world map shows every bundled company', async function (assert) {
     stubCompaniesGrid(this.owner, () => {
       throw new TypeError('Failed to fetch');
     });
     await visit('/companies');
 
-    // 12 companies have a location: Base.golf is outside the map, and
-    // ApptiveGrid and Zweidenker (both in Cologne) share a dot.
-    assert.dom('.company-map-dot').exists({ count: 10 });
-    assert.dom('.company-map-dot-target[aria-label="ApptiveGrid GmbH, Zweidenker GmbH"]').exists();
-    assert.dom('.company-map figcaption').hasText('Not on this map: Base.golf.');
+    const onMap = findAll('.company-map-dot-target').flatMap((dot) => dot.getAttribute('aria-label').split(', '));
 
-    await click('.company-map-dot-target[aria-label="Lifeware"]');
+    assert.deepEqual(onMap.sort(), currentCompanies.map((company) => company.name).sort());
+    assert.dom('.company-map figcaption').doesNotExist();
+
+    await click('.company-map-dot-target[aria-label="Base.golf"]');
+
+    assert.dom('#company-base-golf').hasClass('company-card-highlight');
+
+    // Lifeware shares a dot with other European companies.
+    await click('.company-map-dot-target[aria-label*="Lifeware"]');
+    const button = findAll('.company-map-list button').find((el) => el.textContent.trim() === 'Lifeware');
+    await click(button);
 
     assert.dom('#company-lifeware').hasClass('company-card-highlight');
   });

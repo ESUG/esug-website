@@ -29,27 +29,37 @@ module('Unit | Utility | company-map', function () {
       [
         company('ApptiveGrid GmbH', { lat: 50.9389, lon: 6.9331 }),
         company('Zweidenker GmbH', { lat: 50.9349, lon: 6.935 }),
-        company('Lifeware', { lat: 46.0168, lon: 8.9044 }),
+        company('Base.golf', { lat: -38.5796, lon: -58.7233 }),
       ],
       map,
     );
 
     assert.deepEqual(
       dots.map((dot) => dot.label),
-      ['ApptiveGrid GmbH, Zweidenker GmbH', 'Lifeware'],
+      ['ApptiveGrid GmbH, Zweidenker GmbH', 'Base.golf'],
     );
   });
 
-  test('it lists companies outside the map and leaves out those without a location', function (assert) {
+  test('it places companies without a location by the fallback locations, and lists those it cannot place', function (assert) {
     const { dots, elsewhere } = companyMapDots(
-      [company('Base.golf', { lat: -38.5796, lon: -58.7233 }), company('Agistral', null)],
+      [
+        company('Base.golf', { lat: -38.5796, lon: -58.7233 }),
+        company('MetaCase', null),
+        company('Nowhere', null),
+        company('South Pole', { lat: -89, lon: 0 }),
+      ],
       map,
+      { MetaCase: { lat: 62.2426, lon: 25.7473 }, 'Base.golf': { lat: 0, lon: 0 } },
     );
 
-    assert.strictEqual(dots.length, 0);
+    assert.deepEqual(
+      dots.map((dot) => dot.label),
+      ['Base.golf', 'MetaCase'],
+    );
+    assert.strictEqual(dots[0].x, mapPosition({ lat: -38.5796, lon: -58.7233 }, map).x, 'its own location wins');
     assert.deepEqual(
       elsewhere.map((c) => c.name),
-      ['Base.golf'],
+      ['Nowhere', 'South Pole'],
     );
   });
 

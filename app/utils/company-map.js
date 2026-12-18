@@ -2,9 +2,9 @@
 // (app/data/company-map.js), with the same Mercator projection the map was
 // drawn in (scripts/generate-company-map.mjs).
 
-// Dots closer together than this, in map units, become one dot: two
-// companies in the same city would otherwise hide each other.
-const MERGE_DISTANCE = 12;
+// Dots closer together than this, in map units, become one dot: at world
+// scale, companies in neighbouring countries would otherwise hide each other.
+const MERGE_DISTANCE = 20;
 
 // Where a location ({ lat, lon } in degrees) is on the map, in map units.
 export function mapPosition({ lat, lon }, map) {
@@ -17,19 +17,24 @@ export function mapPosition({ lat, lon }, map) {
   };
 }
 
-// The companies with a location, as dots on the map ({ x, y, companies }) and
-// as a list of those outside its area (`elsewhere`). Companies without a
-// location are on neither.
-export default function companyMapDots(companies, map) {
+// The companies as dots on the map ({ x, y, companies, label, count }), where
+// count is null for a dot that stands for one company, and as a list of those
+// that can't be placed (`elsewhere`): without a location, or outside the map.
+// `fallbackLocations` ({ name: { lat, lon } }) places companies that have no
+// location of their own.
+export default function companyMapDots(companies, map, fallbackLocations = {}) {
   const dots = [];
   const elsewhere = [];
 
   for (const company of companies) {
-    if (!company.location) {
+    const location = company.location ?? fallbackLocations[company.name];
+
+    if (!location) {
+      elsewhere.push(company);
       continue;
     }
 
-    const { x, y } = mapPosition(company.location, map);
+    const { x, y } = mapPosition(location, map);
 
     if (x < 0 || x > map.width || y < 0 || y > map.height) {
       elsewhere.push(company);
@@ -46,7 +51,11 @@ export default function companyMapDots(companies, map) {
   }
 
   return {
-    dots: dots.map((dot) => ({ ...dot, label: dot.companies.map((company) => company.name).join(', ') })),
+    dots: dots.map((dot) => ({
+      ...dot,
+      label: dot.companies.map((company) => company.name).join(', '),
+      count: dot.companies.length > 1 ? dot.companies.length : null,
+    })),
     elsewhere,
   };
 }

@@ -3,6 +3,21 @@
 Decisions about what the app does and does not include, and why. Newest
 entries go at the top.
 
+## 2026-12-18: The Companies page's map shows the world, with every company on it
+
+**Context:** The map of Europe (2026-12-15) left out Base.golf in Argentina and the 9 of 21 companies without a
+location in the grid, among them companies in Cape Town and, presumably, Bogotá.
+
+**Decision:** A world map replaces the map of Europe. Companies close together share a dot with their number in it;
+tapping it lists them below the map, and tapping a name scrolls to the company's card. The 9 companies without a location
+in the grid get a city-level one from `app/data/company-locations.js`, taken from the addresses on their own websites,
+except mutabiT's (Bogotá), which is assumed. A location in the grid always wins. Companies that still can't be placed are
+named below the map. The map remains a bundled outline from Natural Earth data. This replaces the map area and the
+tapping behaviour of the 2026-12-15 decision.
+
+**Reason:** The page lists companies worldwide, so its map should show all of them. The cost is that the companies from
+Paris to Vienna share one dot (15 at the time of writing), which the list below the map makes up for.
+
 ## 2026-12-15: The Companies page has a bundled map of Europe with the company locations
 
 **Context:** The grid gives a location for 12 of the 21 companies: 11 in Europe, from Mallorca to Oslo, and Base.golf in

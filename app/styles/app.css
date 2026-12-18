@@ -1545,7 +1545,7 @@ a.conference-year-tile:focus-visible {
 .company-map-borders {
   fill: none;
   stroke: #c5d0e0;
-  stroke-width: 1;
+  stroke-width: 0.5;
 }
 
 .company-map-dot-target {
@@ -1557,12 +1557,44 @@ a.conference-year-tile:focus-visible {
 .company-map-dot-mark {
   fill: var(--esug-accent);
   stroke: #fff;
-  stroke-width: 3;
+  stroke-width: 1.5;
+}
+
+.company-map-dot-count {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.company-map-dot-open .company-map-dot-mark {
+  fill: var(--esug-blue);
 }
 
 .company-map-dot:has(.company-map-dot-target:hover) .company-map-dot-mark,
 .company-map-dot:has(.company-map-dot-target:focus-visible) .company-map-dot-mark {
   fill: var(--esug-blue);
+}
+
+/* The companies of the shared dot that was tapped. */
+.company-map-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-map-list button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #c5d0e0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--esug-blue);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
 }
 
 .company-map figcaption {

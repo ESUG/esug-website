@@ -1,30 +1,48 @@
 import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 import map from '../data/company-map';
+import companyLocations from '../data/company-locations';
 import companyMapDots, { companyCardId } from '../utils/company-map';
 
-// A map of Europe with a dot for each registered company with a location
-// (@companies, as app/utils/companies-from-grid.js makes them). Tapping a dot
-// scrolls to that company's card, or to the first of the companies it stands
-// for. Companies located outside the map are named below it.
+// A world map with the registered companies (@companies, as
+// app/utils/companies-from-grid.js makes them). Companies close together share
+// a dot with their number in it. Tapping a company's dot scrolls to its card;
+// tapping a shared dot lists its companies below the map, each a button that
+// scrolls to the card. Companies without a known location are named below the
+// map (app/data/company-locations.js adds some the grid lacks).
 //
 // The map is bundled in the app (app/data/company-map.js), so it works
 // offline.
 export default class CompanyMap extends Component {
   map = map;
 
+  // The shared dot whose companies are listed below the map.
+  @tracked openDot = null;
+
   get placed() {
-    return companyMapDots(this.args.companies, map);
+    return companyMapDots(this.args.companies, map, companyLocations);
   }
 
-  showCompany = (dot, event) => {
+  isOpen = (dot) => dot.label === this.openDot?.label;
+
+  selectDot = (dot, event) => {
     if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') {
       return;
     }
     event.preventDefault();
 
-    const card = document.getElementById(companyCardId(dot.companies[0].name));
+    if (dot.count) {
+      this.openDot = this.isOpen(dot) ? null : dot;
+    } else {
+      this.openDot = null;
+      this.showCompany(dot.companies[0]);
+    }
+  };
+
+  showCompany = (company) => {
+    const card = document.getElementById(companyCardId(company.name));
 
     if (card) {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -42,23 +60,33 @@ export default class CompanyMap extends Component {
           <path class="company-map-land" d={{this.map.land}} />
           <path class="company-map-borders" d={{this.map.borders}} />
           {{#each this.placed.dots as |dot|}}
-            <g class="company-map-dot">
+            <g class="company-map-dot {{if (this.isOpen dot) 'company-map-dot-open'}}">
               <title>{{dot.label}}</title>
-              <circle class="company-map-dot-mark" cx={{dot.x}} cy={{dot.y}} r="9" />
+              <circle class="company-map-dot-mark" cx={{dot.x}} cy={{dot.y}} r={{if dot.count "10" "6"}} />
+              {{#if dot.count}}
+                <text class="company-map-dot-count" x={{dot.x}} y={{dot.y}} dy="0.35em">{{dot.count}}</text>
+              {{/if}}
               <circle
                 class="company-map-dot-target"
                 cx={{dot.x}}
                 cy={{dot.y}}
-                r="22"
+                r="16"
                 role="button"
                 tabindex="0"
                 aria-label={{dot.label}}
-                {{on "click" (fn this.showCompany dot)}}
-                {{on "keydown" (fn this.showCompany dot)}}
+                {{on "click" (fn this.selectDot dot)}}
+                {{on "keydown" (fn this.selectDot dot)}}
               />
             </g>
           {{/each}}
         </svg>
+        {{#if this.openDot}}
+          <ul class="company-map-list" aria-label="Companies at this dot">
+            {{#each this.openDot.companies as |company|}}
+              <li><button type="button" {{on "click" (fn this.showCompany company)}}>{{company.name}}</button></li>
+            {{/each}}
+          </ul>
+        {{/if}}
         {{#if this.placed.elsewhere.length}}
           <figcaption>
             Not on this map:
