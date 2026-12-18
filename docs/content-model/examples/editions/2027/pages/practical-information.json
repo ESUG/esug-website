@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "practical-information",
+  "title": "Practical Information",
+  "blocks": [
+    {
+      "type": "notice",
+      "text": "This information is not complete yet. Details will be added here as they are confirmed. Maps will be added.",
+      "showUntil": "conferenceStarts"
+    },
+    {
+      "type": "markdown",
+      "text": "## Rooms and reception desk\n\nThe auditoriums are located on floor 0 of buildings D and E, an underground floor. The reception desk is in the hallway of both buildings, on the same floor.\n\nEnter building D from the esplanade and take the stairs to the lower floor. On the left side in the hallway, you will find the reception desk.\n\nOn your first day of the conference, please go to the reception desk to collect your badge.\n\nThe auditorium for **ESUG 2027** is **D.0.07**, on the right side of the hallway.\n\nThe auditorium for **isLoop 2027** and **IWST 2027** is **E.0.05**. Follow the signs at the end of the hallway.\n\n## Toilets\n\nThe toilets are located behind the stairs. Walk past the stairs on floor 0 to find them.\n\n## Breakfast\n\nIf you don't have breakfast at your hotel, you can eat in the cafeteria at the VUB restaurant.\n\nThe cafeteria is open from Monday to Friday from 7:30 to 15:45.\n\n## Coffee breaks\n\nCoffee breaks are served in the hallway. Coffee and other drinks are available throughout the day.\n\n## Lunches\n\nDuring **ESUG 2027**, lunches are served in the VUB restaurant. The restaurant is open from 11:30 to 13:45.\n\nWhen exiting building D at the esplanade, you will see the restaurant on your right, on the opposite side of the esplanade.\n\nTogether with your badge, you will receive 4 lunch vouchers.\n\nA lunch includes a hot meal, a salad from the salad bar, a dessert, and a drink. Besides meat and fish menus, the restaurant offers a vegetarian and vegan dish every day. Spaghetti Bolognese and vegan spaghetti Bolognese are available daily."
+    },
+    {
+      "type": "menu",
+      "showUntil": "lunchMenuPublished",
+      "days": [
+        {
+          "title": "Tuesday, 6 July",
+          "notice": "This menu is an example only. It will be replaced with the real menu two weeks before the conference.",
+          "items": [
+            "Vegetable soup",
+            "Chicken roast with Archiduc and peas",
+            "Chicory rolls with ham and cheese sauce",
+            "Quorn fillet with ratatouille",
+            "Pasta with tomato-mascarpone sauce",
+            "Chow Mein"
+          ]
+        },
+        { "title": "Wednesday, 7 July" },
+        { "title": "Thursday, 8 July" },
+        { "title": "Friday, 9 July" }
+      ]
+    },
+    {
+      "type": "menu",
+      "showFrom": "lunchMenuPublished",
+      "days": [
+        { "title": "Tuesday, 6 July", "items": [] },
+        { "title": "Wednesday, 7 July", "items": [] },
+        { "title": "Thursday, 8 July", "items": [] },
+        { "title": "Friday, 9 July", "items": [] }
+      ]
+    },
+    {
+      "type": "markdown",
+      "text": "## Wifi\n\nDetails about wifi will be added here.\n\n## Green campus\n\nThe VUB campus is green. You can walk around and explore the paths between the buildings.\n\nSeveral areas have benches where you can enjoy the summer outdoors.\n\n## Cafés on campus\n\n**Bar Buna** is a cozy coffee and snack bar on the esplanade between buildings D and E where you can go for a cup of coffee with breakfast, a quick bite, and homemade pastries. Open Monday to Friday, 7:30 to late afternoon.\n\n**'t Complex** offers breakfasts, lunches, and more. Open Monday to Friday, 11:00 to 23:30.\n\n**Bar Pilar** is an atmospheric campus pub with a terrace serving drinks, light snacks, and lunch. Open Monday to Friday, 11:00 to 23:00.\n\n## Swimming pool\n\nThe VUB swimming pool is open to the public. Find all details on the [website of the swimming pool](https://www.vub.be/en/services-vub-campuses-in-etterbeek-and-jette/sports-vub/vub-sports-activities-fitness-sports-and-games/vub-pool)."
+    }
+  ]
+}

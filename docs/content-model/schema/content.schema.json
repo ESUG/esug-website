@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esug.org/app/content.schema.json",
+  "title": "ESUG app content model",
+  "description": "Schemas for the remotely updatable content of the ESUG app. Validate editions.json against #/$defs/editionsIndex, editions/<year>/edition.json against #/$defs/edition, and editions/<year>/pages/<id>.json against #/$defs/page. See docs/content-model/README.md.",
+  "$defs": {
+    "schemaVersion": {
+      "description": "Version of this content model. Bumped only for changes older app versions cannot read.",
+      "const": 1
+    },
+
+    "milestoneRef": {
+      "description": "Either the id of a milestone in the edition's `milestones`, or an absolute ISO 8601 date-time with offset.",
+      "type": "string",
+      "anyOf": [{ "pattern": "^[a-z][A-Za-z0-9]*$" }, { "format": "date-time" }]
+    },
+
+    "dateTime": {
+      "description": "ISO 8601 date-time with an explicit UTC offset, e.g. 2027-04-01T23:59:59+02:00.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "T\\d\\d:\\d\\d(:\\d\\d)?([+-]\\d\\d:\\d\\d|Z)$"
+    },
+
+    "imageRef": {
+      "description": "Relative path (resolved against the edition folder, e.g. images/venue.jpg) or an absolute path to an image bundled in the app (e.g. /images/tiles/workshop.jpg).",
+      "type": "string",
+      "minLength": 1
+    },
+
+    "richText": {
+      "description": "CommonMark. Headings `##` and `###` map to page-section-heading and page-subsection-heading. External links open in a new tab; `app:<route>` links (e.g. app:program) navigate inside the app. Tokens: {{date:<milestoneId>}} and {{dayMonth:<milestoneId>}}, formatted in the edition's time zone.",
+      "type": "string"
+    },
+
+    "visibility": {
+      "description": "Every block may be limited to a time window. Both bounds are optional; `showFrom` is inclusive, `showUntil` exclusive.",
+      "type": "object",
+      "properties": {
+        "showFrom": { "$ref": "#/$defs/milestoneRef" },
+        "showUntil": { "$ref": "#/$defs/milestoneRef" }
+      }
+    },
+
+    "editionsIndex": {
+      "description": "public/data/editions.json -- the entry point. Lists every edition, newest first, and names the current one.",
+      "type": "object",
+      "required": ["schemaVersion", "minAppVersion", "current", "editions"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "minAppVersion": {
+          "description": "Oldest app version that can display this content correctly. Older apps keep their last good content and show an update notice.",
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "current": {
+          "description": "Year of the edition the home page promotes. Every other edition is shown under Conference Archives.",
+          "type": "integer"
+        },
+        "editions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["year", "city", "country", "heroImage", "logoImage"],
+            "additionalProperties": false,
+            "properties": {
+              "year": { "type": "integer" },
+              "city": { "type": "string" },
+              "country": { "type": "string" },
+              "heroImage": { "$ref": "#/$defs/imageRef" },
+              "logoImage": { "$ref": "#/$defs/imageRef" }
+            }
+          }
+        }
+      }
+    },
+
+    "edition": {
+      "description": "public/data/editions/<year>/edition.json -- the conference definition.",
+      "type": "object",
+      "required": ["schemaVersion", "year", "city", "country", "timeZone"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "year": { "type": "integer" },
+        "name": {
+          "type": "string",
+          "description": "Defaults to \"ESUG <year>\"."
+        },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "dates": {
+          "type": "string",
+          "description": "Display text, e.g. \"6-9 July 2027\"."
+        },
+        "venueName": { "type": "string" },
+        "timeZone": {
+          "description": "IANA time zone of the host city. Used to format dates; comparisons use the absolute instants in `milestones`.",
+          "type": "string"
+        },
+        "images": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hero": { "$ref": "#/$defs/imageRef" },
+            "logo": { "$ref": "#/$defs/imageRef" }
+          }
+        },
+        "milestones": {
+          "description": "Named instants that drive tiles, blocks and the archive transition. `conferenceEnds` switches the edition to archive mode.",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["at"],
+            "additionalProperties": false,
+            "properties": {
+              "at": { "$ref": "#/$defs/dateTime" },
+              "label": {
+                "type": "string",
+                "description": "Human label, used by the important-dates block."
+              },
+              "tentative": {
+                "type": "boolean",
+                "description": "True while the date is a placeholder. Purely informational for editors and CI warnings."
+              }
+            }
+          }
+        },
+        "events": {
+          "description": "The co-located events of this edition (main conference, IWST, isLoop, ...). Rendered by the `events` block.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "dates"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "dates": { "type": "string" },
+              "room": { "type": "string" },
+              "roomLabel": {
+                "type": "string",
+                "description": "Defaults to \"Auditorium\"."
+              },
+              "capacity": { "type": "integer" }
+            }
+          }
+        },
+        "tiles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tile" }
+        }
+      }
+    },
+
+    "tile": {
+      "type": "object",
+      "required": ["id", "title", "summary", "image"],
+      "oneOf": [{ "required": ["page"] }, { "required": ["route"] }],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "$ref": "#/$defs/richText" },
+        "image": { "$ref": "#/$defs/imageRef" },
+        "page": {
+          "description": "Id of a page in this edition's pages/ folder. Opens /edition/<year>/<page>.",
+          "type": "string"
+        },
+        "route": {
+          "description": "Name of a code-backed app route, for the rare page that is not content-driven.",
+          "type": "string"
+        },
+        "date": { "$ref": "#/$defs/richText" },
+        "badge": {
+          "description": "Shown on the tile while it is inactive. Defaults to \"Coming soon\".",
+          "type": "string"
+        },
+        "active": { "type": "boolean", "default": true },
+        "hideFrom": { "$ref": "#/$defs/milestoneRef" },
+        "states": {
+          "description": "Overrides applied over time. The app takes the base tile and applies, in order, every state whose `from` has passed.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "$ref": "#/$defs/milestoneRef" },
+              "summary": { "$ref": "#/$defs/richText" },
+              "date": { "$ref": "#/$defs/richText" },
+              "badge": { "type": "string" },
+              "active": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+
+    "page": {
+      "description": "public/data/editions/<year>/pages/<id>.json",
+      "type": "object",
+      "required": ["schemaVersion", "id", "title", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "heroImage": {
+          "description": "Defaults to the image of the tile that links to this page.",
+          "$ref": "#/$defs/imageRef"
+        },
+        "blocks": { "$ref": "#/$defs/blocks" }
+      }
+    },
+
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/block" }
+    },
+
+    "block": {
+      "description": "A typed content block. Apps skip block types they do not know, so new types can be introduced without breaking older apps.",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "showFrom": { "$ref": "#/$defs/milestoneRef" },
+        "showUntil": { "$ref": "#/$defs/milestoneRef" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "markdown" } } },
+          "then": { "$ref": "#/$defs/markdownBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "notice" } } },
+          "then": { "$ref": "#/$defs/noticeBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "section" } } },
+          "then": { "$ref": "#/$defs/sectionBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "stats" } } },
+          "then": { "$ref": "#/$defs/statsBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cards" } } },
+          "then": { "$ref": "#/$defs/cardsBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "table" } } },
+          "then": { "$ref": "#/$defs/tableBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "figure" } } },
+          "then": { "$ref": "#/$defs/figureBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "menu" } } },
+          "then": { "$ref": "#/$defs/menuBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "events" } } },
+          "then": { "$ref": "#/$defs/eventsBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "important-dates" } } },
+          "then": { "$ref": "#/$defs/importantDatesBlock" }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["program", "talks", "awards", "committee", "sponsors"]
+              }
+            }
+          },
+          "then": { "$ref": "#/$defs/dataBlock" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "tiles" } } },
+          "then": { "$ref": "#/$defs/tilesBlock" }
+        }
+      ]
+    },
+
+    "markdownBlock": {
+      "type": "object",
+      "required": ["text"],
+      "properties": { "text": { "$ref": "#/$defs/richText" } }
+    },
+
+    "noticeBlock": {
+      "description": "Renders as .page-notice.",
+      "type": "object",
+      "required": ["text"],
+      "properties": { "text": { "$ref": "#/$defs/richText" } }
+    },
+
+    "sectionBlock": {
+      "description": "Groups blocks. `variant` maps to a CSS modifier (e.g. hotel, important).",
+      "type": "object",
+      "required": ["blocks"],
+      "properties": {
+        "variant": { "type": "string" },
+        "blocks": { "$ref": "#/$defs/blocks" }
+      }
+    },
+
+    "statsBlock": {
+      "description": "The city-stat grid.",
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "note": { "$ref": "#/$defs/richText" }
+      }
+    },
+
+    "cardsBlock": {
+      "description": "Side-by-side cards: registration tiers, award prizes, a submission box with a deadline and a button.",
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "variant": { "enum": ["tiers", "prizes", "single"] },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "image": {
+                "type": "object",
+                "required": ["src", "alt"],
+                "additionalProperties": false,
+                "properties": {
+                  "src": { "$ref": "#/$defs/imageRef" },
+                  "alt": { "type": "string" }
+                }
+              },
+              "prices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["amount"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "amount": { "type": "string" },
+                    "detail": { "type": "string" }
+                  }
+                }
+              },
+              "text": { "$ref": "#/$defs/richText" },
+              "deadline": { "$ref": "#/$defs/richText" },
+              "button": {
+                "type": "object",
+                "required": ["label", "url"],
+                "additionalProperties": false,
+                "properties": {
+                  "label": { "type": "string" },
+                  "url": { "type": "string", "format": "uri" },
+                  "showFrom": { "$ref": "#/$defs/milestoneRef" },
+                  "showUntil": { "$ref": "#/$defs/milestoneRef" }
+                }
+              },
+              "activeFrom": { "$ref": "#/$defs/milestoneRef" },
+              "activeUntil": { "$ref": "#/$defs/milestoneRef" }
+            }
+          }
+        }
+      }
+    },
+
+    "tableBlock": {
+      "type": "object",
+      "required": ["columns", "rows"],
+      "properties": {
+        "variant": { "type": "string" },
+        "caption": { "type": "string" },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "rowHeaders": {
+          "description": "When true, the first cell of each row is a row header (<th scope=row>).",
+          "type": "boolean",
+          "default": false
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "figureBlock": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "properties": {
+        "variant": { "type": "string" },
+        "src": { "$ref": "#/$defs/imageRef" },
+        "alt": { "type": "string" },
+        "caption": { "type": "string" }
+      }
+    },
+
+    "menuBlock": {
+      "description": "Lunch menu, one card per day.",
+      "type": "object",
+      "required": ["days"],
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "notice": { "$ref": "#/$defs/richText" },
+              "items": { "type": "array", "items": { "type": "string" } },
+              "placeholder": {
+                "description": "Shown when `items` is empty. Defaults to \"Menu to be announced.\"",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "eventsBlock": {
+      "description": "Lists the edition's `events` (name, dates, room, capacity). `only` restricts and orders them.",
+      "type": "object",
+      "properties": {
+        "only": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "importantDatesBlock": {
+      "description": "Lists the given milestones with their labels and dates, in the order given.",
+      "type": "object",
+      "required": ["milestones"],
+      "properties": {
+        "milestones": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "dataBlock": {
+      "description": "Renders a structured data file from the edition folder with an existing component (ProgramSchedule, award list, committee, sponsor grid).",
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "type": "string", "pattern": "^[a-z0-9-]+\\.json$" },
+        "intro": { "$ref": "#/$defs/richText" }
+      }
+    },
+
+    "tilesBlock": {
+      "description": "Renders this edition's tiles. Used on the archive overview page.",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" }
+      }
+    }
+  }
+}

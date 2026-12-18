@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "accommodation",
+  "title": "Accommodation",
+  "blocks": [
+    {
+      "type": "markdown",
+      "text": "Brussels has a wide choice of hotels, which you can find on the well-known hotel booking websites.\n\nWe have negotiated special conference rates at one hotel."
+    },
+    {
+      "type": "notice",
+      "text": "More recommended hotels will be added here once confirmed.",
+      "showUntil": "conferenceStarts"
+    },
+    {
+      "type": "section",
+      "variant": "hotel",
+      "blocks": [
+        {
+          "type": "markdown",
+          "text": "## Aparthotel Adagio Access Brussels Delta\n\nAddress: Boulevard du Triomphe 207, 1160 Brussels\n\nThe hotel is located close to the VUB campus and to the Delta metro station. The conference is easy to reach on foot. See the map below or open [Google Maps](https://www.google.com/maps/place/Aparthotel+Adagio+Access+Brussels+Delta/@50.8202163,4.3949034,1187m/data=!3m1!1e3!4m9!3m8!1s0x47c3c5c55acc8fb7:0xe9ff8b9527dc385d!5m2!4m1!1i2!8m2!3d50.8161253!4d4.3984339!16s%2Fg%2F11jgchr5p7?entry=ttu&g_ep=EgoyMDI2MDkzMC4wIKXMDSoASAFQAw%3D%3D)."
+        },
+        {
+          "type": "figure",
+          "variant": "map",
+          "src": "images/maps/adagio-delta.jpg",
+          "alt": "Satellite map showing the walking route from Aparthotel Adagio Access Brussels Delta to VUB building D, and the nearby Delta metro station",
+          "caption": "Imagery © Google"
+        },
+        {
+          "type": "markdown",
+          "text": "The hotel has studios for up to 2 persons and up to 4 persons. See the [hotel website](https://www.adagio-city.com/gb/hotel-B5M6-aparthotel-adagio-access-brussels-delta/index.shtml) for details.\n\n**Prices are per studio per night**, 12% VAT included."
+        },
+        {
+          "type": "table",
+          "variant": "hotel-rates",
+          "columns": ["Stay", "Studio for 2", "Studio for 4"],
+          "rowHeaders": true,
+          "rows": [
+            ["1–2 nights", "138,41 €", "172,22 €"],
+            ["3–7 nights", "113,05 €", "142,64 €"],
+            ["8–90 nights", "100,37 €", "127,85 €"]
+          ]
+        },
+        {
+          "type": "markdown",
+          "text": "### Good to know\n\n- These are specifically negotiated rates. They cannot be combined with other discounts, such as the Accor ALL member discount.\n- The prices do not include the tourist tax of 5,60 € per studio per night.\n- The prices do not include breakfast. The hotel provides a breakfast buffet at 18,00 € per person per day."
+        },
+        {
+          "type": "section",
+          "variant": "important",
+          "showUntil": "conferenceStarts",
+          "blocks": [
+            {
+              "type": "markdown",
+              "text": "Mention code **ESUG2027** when booking via [HB5M6@adagio-city.com](mailto:HB5M6@adagio-city.com?subject=Reservation%20ESUG2027).\n\n### Important\n\nReservations using code **ESUG2027** can only be made by sending an email to [HB5M6@adagio-city.com](mailto:HB5M6@adagio-city.com?subject=Reservation%20ESUG2027). Booking via the website or other channels is not possible for these conference rates."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "venue",
+  "title": "Conference Venue",
+  "blocks": [
+    {
+      "type": "markdown",
+      "text": "ESUG 2027 will be hosted at the **Vrije Universiteit Brussel (VUB)**, Pleinlaan 2, 1050 Brussels, Belgium.",
+      "showUntil": "conferenceEnds"
+    },
+    {
+      "type": "markdown",
+      "text": "ESUG 2027 was hosted at the **Vrije Universiteit Brussel (VUB)**, Pleinlaan 2, 1050 Brussels, Belgium.",
+      "showFrom": "conferenceEnds"
+    },
+    {
+      "type": "markdown",
+      "text": "## Rooms\n\nThe auditoriums are located on floor 0 of buildings D and E, an underground floor. The reception desk is in the hallway of both buildings, on the same floor."
+    },
+    {
+      "type": "events",
+      "only": ["isloop", "esug", "iwst"]
+    },
+    {
+      "type": "markdown",
+      "text": "## Campus Map\n\nGeneral information about the VUB main campus is available on the [VUB website](https://www.vub.be/en/about-vub/faculties-institutes-and-campuses/our-campuses/vub-main-campus-brussels/campus-map).\n\n[Download the campus map (PDF)](https://www.vub.be/sites/default/files/2025-10/ENGLISH_Campus_plan_Main_Campus_Etterbeek_A3_01-10-2025.pdf), which also includes accessibility information for trains, trams, buses, and metro stations.\n\nYou can also find your way around campus with [MazeMap](https://use.mazemap.com/#v=1&config=vub&zlevel=2&center=4.395244,50.821980&zoom=17.2&campusid=2114)."
+    },
+    {
+      "type": "markdown",
+      "text": "## Reaching the VUB campus\n\nYou can use [Google Maps](https://www.google.com/maps/search/vub+etterbeek/@50.821511,4.394628,91m) to find the best route to the VUB campus.\n\nThe [campus map](https://www.vub.be/en/about-vub/faculties-institutes-and-campuses/our-campuses/vub-main-campus-brussels/campus-map) shows all metro stations, train stations, bus stops and tram stops around the VUB campus.\n\nThe VUB website has a [guide to reaching the campus](https://www.vub.be/en/about-vub/faculties-institutes-and-campuses/our-campuses/vub-main-campus-brussels/directions) by all modes of transport.\n\n### By metro, bus and tram\n\nThe [MIVB/STIB](https://www.stib-mivb.be/home) runs the metro, the buses and the trams in Brussels. They have an app in the [App Store](https://apps.apple.com/be/app/stib-mivb/id1325048789) and [Google Play](https://play.google.com/store/apps/details?id=be.stib.mivb.mobile&hl=en).\n\nIf you stay in the centre of Brussels near a metro station, taking metro line 5 will probably be the fastest way to reach the campus. There are three metro stations in the campus neighbourhood. It takes 20 minutes to reach the conference venue from Pétillon, Hankar, or Delta metro stations.\n\n### By train\n\nThe [NMBS/SNCB](https://www.belgiantrain.be/en/) is the Belgian railway company. They have an app in the [App Store](https://apps.apple.com/be/app/nmbs-trein-info-tickets/id1504870215) and [Google Play](https://play.google.com/store/apps/details?id=be.sncbnmbs.b2cmobapp&hl=en).\n\nIt is a ten-minute walk from Etterbeek station to reach the conference venue.\n\n### By car\n\nEnter the VUB campus via entrance 6 or 8, then follow the signs to the paid parking lots. All parking information is available on the [VUB website](https://www.vub.be/en/about-vub/faculties-institutes-and-campuses/our-campuses/vub-main-campus-brussels/parking-vub-main-campus).",
+      "showUntil": "conferenceEnds"
+    },
+    {
+      "type": "markdown",
+      "text": "## Rules and Regulations\n\nSmoking and vaping are strictly prohibited inside all VUB buildings. If you smoke or vape outside, please dispose of cigarettes in the designated waste facilities provided on campus.\n\nUnder Belgian law, smoking and vaping are prohibited within a 10-metre radius of the entrances and exits of educational institutions. The smoking and vaping ban applies to all entrances and exits—including emergency exits—of any publicly accessible institution subject to the ban. The ban applies at all times and to everyone, except casual passers-by.\n\nFrom 1 January 2027, smoking and vaping on and near public terraces in Belgium will be prohibited.",
+      "showUntil": "conferenceEnds"
+    }
+  ]
+}

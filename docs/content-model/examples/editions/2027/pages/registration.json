@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "registration",
+  "title": "Conference Registration",
+  "blocks": [
+    {
+      "type": "notice",
+      "text": "Registration is not open yet. Pricing will be updated here once confirmed.",
+      "showUntil": "registrationOpens"
+    },
+    {
+      "type": "notice",
+      "text": "Registration for ESUG 2027 is closed.",
+      "showFrom": "conferenceStarts"
+    },
+    {
+      "type": "cards",
+      "variant": "tiers",
+      "items": [
+        {
+          "title": "Early registration",
+          "prices": [
+            { "amount": "650,00 €", "detail": "for the full conference" },
+            { "amount": "200,00 €", "detail": "per day" }
+          ],
+          "deadline": "Deadline: {{date:earlyBirdEnds}}",
+          "button": {
+            "label": "Register now",
+            "url": "https://registration.esug.org/ESUG",
+            "showFrom": "registrationOpens",
+            "showUntil": "earlyBirdEnds"
+          },
+          "activeUntil": "earlyBirdEnds"
+        },
+        {
+          "title": "Late registration",
+          "prices": [
+            { "amount": "1000,00 €", "detail": "for the full conference" },
+            { "amount": "300,00 €", "detail": "per day" }
+          ],
+          "button": {
+            "label": "Register now",
+            "url": "https://registration.esug.org/ESUG",
+            "showFrom": "earlyBirdEnds",
+            "showUntil": "conferenceStarts"
+          },
+          "activeFrom": "earlyBirdEnds",
+          "activeUntil": "conferenceStarts"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "text": "- Extra person to social event: 80,00 €.\n- Payment by bank transfer: free of charge.\n- You can also pay without extra fees at [HelloAsso](https://www.helloasso.com/associations/esug/evenements/esug-2027).\n- Payment by credit card: +6% fees.\n\n**Note!** In case of very late registrations, we cannot guarantee T-shirt availability or Social Event entry for extra participants.\n\n**Cancellation policy**: If you request a refund during the early bird period, we will refund the full fee (without charges). If you request a refund after the early bird period ends, we will refund 50%."
+    }
+  ]
+}

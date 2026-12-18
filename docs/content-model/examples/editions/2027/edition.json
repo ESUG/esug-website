@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "year": 2027,
+  "name": "ESUG 2027",
+  "city": "Brussels",
+  "country": "Belgium",
+  "dates": "6-9 July 2027",
+  "venueName": "the Vrije Universiteit Brussel (VUB)",
+  "timeZone": "Europe/Brussels",
+  "images": {
+    "hero": "images/hero.jpg",
+    "logo": "images/logo.png"
+  },
+
+  "milestones": {
+    "cfpOpens": {
+      "at": "2027-02-01T09:00:00+01:00",
+      "label": "Call for presentations opens",
+      "tentative": true
+    },
+    "registrationOpens": {
+      "at": "2027-03-01T09:00:00+01:00",
+      "label": "Registration opens",
+      "tentative": true
+    },
+    "iwstAbstractDeadline": {
+      "at": "2027-03-14T23:59:59+01:00",
+      "label": "IWST abstract submission deadline"
+    },
+    "earlyBirdEnds": {
+      "at": "2027-04-01T23:59:59+02:00",
+      "label": "Early registration deadline"
+    },
+    "cfpCloses": {
+      "at": "2027-05-01T23:59:59+02:00",
+      "label": "Call for presentations deadline"
+    },
+    "isloopRegistrationCloses": {
+      "at": "2027-05-15T23:59:59+02:00",
+      "label": "isLoop registration deadline"
+    },
+    "studentVolunteersCloses": {
+      "at": "2027-05-15T23:59:59+02:00",
+      "label": "Student volunteer application deadline"
+    },
+    "iwstPaperDeadline": {
+      "at": "2027-05-16T23:59:59+02:00",
+      "label": "IWST paper submission deadline"
+    },
+    "programPublished": {
+      "at": "2027-06-01T09:00:00+02:00",
+      "label": "Conference program published",
+      "tentative": true
+    },
+    "awardsOpens": {
+      "at": "2027-06-01T09:00:00+02:00",
+      "label": "Technology award submissions open",
+      "tentative": true
+    },
+    "showcaseOpens": {
+      "at": "2027-06-01T09:00:00+02:00",
+      "label": "Show Us Your Project submissions open",
+      "tentative": true
+    },
+    "lunchMenuPublished": {
+      "at": "2027-06-22T09:00:00+02:00",
+      "label": "Lunch menus published",
+      "tentative": true
+    },
+    "awardsSubmissionCloses": {
+      "at": "2027-07-02T23:59:59+02:00",
+      "label": "Technology award submission deadline"
+    },
+    "showcaseSubmissionCloses": {
+      "at": "2027-07-02T23:59:59+02:00",
+      "label": "Show Us Your Project submission deadline"
+    },
+    "isloopStarts": {
+      "at": "2027-07-03T09:00:00+02:00",
+      "label": "isLoop starts"
+    },
+    "conferenceStarts": {
+      "at": "2027-07-06T09:00:00+02:00",
+      "label": "ESUG 2027 starts"
+    },
+    "conferenceEnds": {
+      "at": "2027-07-09T18:00:00+02:00",
+      "label": "ESUG 2027 ends"
+    }
+  },
+
+  "events": [
+    {
+      "id": "isloop",
+      "name": "isLoop 2027",
+      "dates": "3-5 July 2027",
+      "room": "E.0.05",
+      "capacity": 100
+    },
+    {
+      "id": "esug",
+      "name": "ESUG 2027",
+      "dates": "6-9 July 2027",
+      "room": "D.0.07",
+      "capacity": 140
+    },
+    {
+      "id": "iwst",
+      "name": "IWST 2027",
+      "dates": "6-8 July 2027",
+      "room": "E.0.05",
+      "capacity": 100
+    }
+  ],
+
+  "tiles": [
+    {
+      "id": "venue",
+      "title": "Conference Venue",
+      "summary": "ESUG 2027 will be hosted at the Vrije Universiteit Brussel (VUB).",
+      "date": "Venue confirmed",
+      "page": "venue",
+      "image": "images/venue.jpg",
+      "states": [
+        {
+          "from": "conferenceEnds",
+          "summary": "ESUG 2027 was hosted at the Vrije Universiteit Brussel (VUB).",
+          "date": ""
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "title": "City Information",
+      "summary": "Discover Brussels, the host city of ESUG 2027.",
+      "page": "city",
+      "image": "images/city.jpg"
+    },
+    {
+      "id": "travel",
+      "title": "Trip Information",
+      "summary": "How to reach Brussels by air, rail, and road.",
+      "page": "travel",
+      "image": "images/travel.jpg"
+    },
+    {
+      "id": "accommodation",
+      "title": "Accommodation",
+      "summary": "Where to stay during ESUG 2027.",
+      "page": "accommodation",
+      "image": "images/accommodation.jpg",
+      "active": false
+    },
+    {
+      "id": "call-for-presentations",
+      "title": "Call for Presentations",
+      "summary": "Submit your talk proposal for ESUG 2027.",
+      "date": "Places are limited. Submit on time.",
+      "page": "call-for-presentations",
+      "image": "/images/tiles/call-for-presentations.jpg",
+      "active": false,
+      "badge": "February 2027",
+      "states": [
+        {
+          "from": "cfpOpens",
+          "active": true,
+          "date": "Deadline: {{date:cfpCloses}}"
+        },
+        { "from": "cfpCloses", "date": "Submissions closed" }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Conference Registration",
+      "summary": "Register to attend ESUG 2027.",
+      "date": "Early registration deadline: {{date:earlyBirdEnds}}",
+      "page": "registration",
+      "image": "images/registration.jpg",
+      "active": false,
+      "badge": "March 2027",
+      "states": [
+        { "from": "registrationOpens", "active": true },
+        { "from": "earlyBirdEnds", "date": "Late registration" },
+        { "from": "conferenceEnds", "date": "Registration closed" }
+      ]
+    },
+    {
+      "id": "iwst",
+      "title": "International Workshop on Smalltalk Technologies",
+      "summary": "Co-located with the main conference.",
+      "date": "Submission deadline: {{date:iwstAbstractDeadline}}",
+      "page": "iwst",
+      "image": "/images/tiles/workshop.jpg",
+      "states": [
+        {
+          "from": "iwstAbstractDeadline",
+          "date": "Paper deadline: {{date:iwstPaperDeadline}}"
+        },
+        { "from": "iwstPaperDeadline", "date": "" }
+      ]
+    },
+    {
+      "id": "isloop",
+      "title": "International School on Live Object-Oriented Programming",
+      "summary": "isLoop: a three-day summer school on Pharo.",
+      "date": "Registration deadline: {{date:isloopRegistrationCloses}}",
+      "page": "isloop",
+      "image": "/images/tiles/isloop.jpg",
+      "active": false,
+      "badge": "May 2027"
+    },
+    {
+      "id": "award",
+      "title": "Technology Award Competition",
+      "summary": "Compete for ESUG's Innovation Technology Award.",
+      "date": "Submission deadline: {{date:awardsSubmissionCloses}}",
+      "page": "award",
+      "image": "/images/tiles/award.jpg",
+      "active": false,
+      "badge": "June 2027",
+      "states": [
+        { "from": "awardsOpens", "active": true },
+        {
+          "from": "conferenceEnds",
+          "summary": "The winners and nominees of the 2027 Innovation Technology Awards.",
+          "date": ""
+        }
+      ]
+    },
+    {
+      "id": "showcase",
+      "title": "Show Us Your Project",
+      "summary": "Present your Smalltalk project to the community.",
+      "date": "Submission deadline: {{date:showcaseSubmissionCloses}}",
+      "page": "showcase",
+      "image": "/images/tiles/showcase.jpg",
+      "active": false,
+      "badge": "June 2027",
+      "states": [{ "from": "showcaseOpens", "active": true }],
+      "hideFrom": "conferenceEnds"
+    },
+    {
+      "id": "student-volunteers",
+      "title": "Call for Student Volunteers",
+      "summary": "Help run ESUG 2027 and join the community.",
+      "date": "Application deadline: {{date:studentVolunteersCloses}}",
+      "page": "student-volunteers",
+      "image": "/images/tiles/student-volunteers.jpg",
+      "active": false,
+      "hideFrom": "conferenceEnds"
+    },
+    {
+      "id": "program",
+      "title": "Conference Program",
+      "summary": "The conference at a glance.",
+      "page": "program",
+      "image": "/images/tiles/program.jpg",
+      "active": false,
+      "badge": "June 2027",
+      "states": [{ "from": "programPublished", "active": true }]
+    },
+    {
+      "id": "practical-information",
+      "title": "Practical Information",
+      "summary": "Everything you need to know on site.",
+      "page": "practical-information",
+      "image": "images/practical-information.jpg"
+    },
+    {
+      "id": "organising-committee",
+      "title": "Organising Committee",
+      "summary": "Meet the people organising ESUG 2027.",
+      "page": "organising-committee",
+      "image": "/images/tiles/organising-committee.jpg",
+      "states": [
+        {
+          "from": "conferenceEnds",
+          "summary": "The people who organised ESUG 2027."
+        }
+      ]
+    }
+  ]
+}

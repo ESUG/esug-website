@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "award",
+  "title": "Technology Award Competition",
+  "blocks": [
+    {
+      "type": "notice",
+      "text": "Submission is not open yet.",
+      "showUntil": "awardsOpens"
+    },
+    {
+      "type": "markdown",
+      "text": "At ESUG 2027, we organise the 22nd Innovation Technology awards.\n\nHave you developed a cool Smalltalk project you want to share? Developers of any Smalltalk-based software can participate.\n\nOn Tuesday, 6 July 2027, participants will demonstrate their projects in a session where the conference attendees vote. A vote consists of providing a top 3 of the favourite demonstrated projects.\n\nThe results of the vote will be announced at the Awards ceremony during the social event.\n\nThe top 3 teams with the most innovative software will receive a certificate and financial prizes.",
+      "showUntil": "conferenceEnds"
+    },
+    {
+      "type": "cards",
+      "variant": "prizes",
+      "showUntil": "conferenceEnds",
+      "items": [
+        {
+          "image": {
+            "src": "/images/awards/award-gold.png",
+            "alt": "Gold medal"
+          },
+          "prices": [{ "amount": "500,00 €" }]
+        },
+        {
+          "image": {
+            "src": "/images/awards/award-silver.png",
+            "alt": "Silver medal"
+          },
+          "prices": [{ "amount": "300,00 €" }]
+        },
+        {
+          "image": {
+            "src": "/images/awards/award-bronze.png",
+            "alt": "Bronze medal"
+          },
+          "prices": [{ "amount": "200,00 €" }]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "variant": "single",
+      "showUntil": "awardsSubmissionCloses",
+      "items": [
+        {
+          "deadline": "Submission deadline: {{date:awardsSubmissionCloses}}",
+          "button": {
+            "label": "Submit now",
+            "url": "https://app.apptivegrid.de/api/r/684145e69cb3a3a01af31d8f/68652ebe2d7a85cbedf53eb1/BDOmRVrRfuAzfyGa0wADzayepgs79IoG80P499maX34GsvRtXt3",
+            "showFrom": "awardsOpens"
+          }
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "text": "Before the conference, approved projects will be listed here. After we announce the winners at the social event, we will list the winners and all entries here.",
+      "showUntil": "conferenceEnds"
+    },
+    {
+      "type": "awards",
+      "source": "awards.json",
+      "intro": "The three winners and all other nominees in submission order.",
+      "showFrom": "conferenceEnds"
+    }
+  ]
+}

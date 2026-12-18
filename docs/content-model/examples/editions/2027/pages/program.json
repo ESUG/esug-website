@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "program",
+  "title": "Conference Program",
+  "blocks": [
+    {
+      "type": "notice",
+      "text": "The full conference program is not published yet. The schedule of talks, workshops, and events will be added here once confirmed.",
+      "showUntil": "programPublished"
+    },
+    {
+      "type": "program",
+      "source": "program-preview.json",
+      "intro": "Here's the shape of a typical ESUG day.",
+      "showUntil": "programPublished"
+    },
+    {
+      "type": "program",
+      "source": "program.json",
+      "intro": "Pick a day to see its sessions.",
+      "showFrom": "programPublished"
+    }
+  ]
+}

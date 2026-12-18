@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "overview",
+  "title": "ESUG 2027 Archive",
+  "blocks": [
+    {
+      "type": "markdown",
+      "text": "Looking back on a great conference in Brussels."
+    },
+    {
+      "type": "tiles",
+      "heading": "ESUG 2027"
+    },
+    {
+      "type": "program",
+      "source": "program.json",
+      "intro": "The full ESUG 2027 program — pick a day to see its sessions."
+    },
+    {
+      "type": "awards",
+      "source": "awards.json"
+    }
+  ]
+}
