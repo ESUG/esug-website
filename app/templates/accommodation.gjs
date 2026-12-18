@@ -148,9 +148,9 @@ import PageHero from '../components/page-hero';
       <div class="hotel-booking hotel-important">
         <h3 class="page-subsection-heading">Important</h3>
         <p>
-          Use the
+          Enter the
           <strong class="hotel-booking-code">ESUG27</strong>
-          promo code when booking a room.
+          promo code in the 'Redeem promo code' section when booking a room.
         </p>
       </div>
     </section>
