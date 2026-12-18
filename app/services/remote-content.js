@@ -16,15 +16,19 @@ import companiesFromGrid from '../utils/companies-from-grid';
 //
 // The web build reads its own origin's data folder. The native apps read the
 // hosted website's, because their own copy of public/ is frozen at build time.
-const SITE_URL = Capacitor.isNativePlatform() ? 'https://d1rvuwcoi81v4t.cloudfront.net/' : config.rootURL;
+// That is the copy on OVHcloud, not the one on CloudFront: CloudFront leaves
+// the CORS header out of its answer to a request with a Priority header, which
+// iOS sends, so the iOS app can't read anything from it (DECISIONS.md,
+// 2026-12-18).
+const SITE_URL = Capacitor.isNativePlatform() ? 'https://new.esug.org/' : config.rootURL;
 const BASE_URL = `${SITE_URL}data/`;
 
 // The list of companies using Smalltalk is ESUG's ApptiveGrid "Companies"
 // grid (the one esug.org/companies.html embeds). ApptiveGrid sends no CORS
 // headers, so neither the website nor the native apps may read it from
-// app.apptivegrid.de directly. CloudFront passes this one path on to
-// ApptiveGrid and adds the headers (infra/cloudfront.tf); the dev server does
-// the same (vite.config.mjs).
+// app.apptivegrid.de directly. The website passes this one path on to
+// ApptiveGrid and adds the headers (hosting/ovh/apptivegrid-companies.php, and
+// infra/cloudfront.tf on AWS); the dev server does the same (vite.config.mjs).
 export const COMPANIES_GRID_PATH =
   'api/a/6229d48b322a681a3a99ce35/6b1fb6cee353f36f9179baa9/BDOmRVrRfuAzfyGa0wk2MzubjFOjUzUblB0RZ0cU3clqVrSlMSh/grids/Cu4ouEgVOLM/entities';
 const COMPANIES_URL = `${SITE_URL}${COMPANIES_GRID_PATH}?layout=key&pageSize=300&pageIndex=1`;

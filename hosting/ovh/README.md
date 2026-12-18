@@ -2,8 +2,12 @@
 
 Every push to `main` builds the site and uploads it to OVHcloud over SFTP
 (`.github/workflows/deploy-ovh.yml`). The AWS deploy (`infra/README.md`) keeps
-running next to it: the native apps read their live data from the CloudFront
-address, so it has to stay up.
+running next to it.
+
+The native apps read their live data from `new.esug.org`
+(`app/services/remote-content.js`), so that address has to stay up for as long
+as those app versions are in use. App versions built before 18 December 2026
+read it from the CloudFront address.
 
 ## Files
 

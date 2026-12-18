@@ -2,7 +2,8 @@
 //
 // Source: https://esug.org/companies.html. That page embeds an ApptiveGrid
 // page listing the companies registered through its "New Company" form.
-// `currentCompanies` is a snapshot of that list (14 December 2026), taken
+// `currentCompanies` is a snapshot of that list (14 December 2026, with
+// Audacis's logo added on 18 December), taken
 // from the grid's API and passed through app/utils/companies-from-grid.js.
 // Logos are the grid's small thumbnails, hosted by ApptiveGrid, so they only
 // show when the device is online. Locations (12 of the 21 companies) place
@@ -39,7 +40,7 @@ export const currentCompanies = [
     name: 'Audacis',
     url: 'https://all-objects-all-the-time.st/',
     dialects: ['Pharo'],
-    logo: null,
+    logo: 'https://apptivegrid-pub.s3.nl-ams.scw.cloud/6229d48b322a681a3a99ce35/6229d4f63572c1fa8aa7eba2/8af0b3cd-3eef-4784-a527-61e46ca64eff',
     location: { lat: 50.767, lon: 4.3081 },
   },
   {

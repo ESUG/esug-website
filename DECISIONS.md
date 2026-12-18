@@ -3,6 +3,19 @@
 Decisions about what the app does and does not include, and why. Newest
 entries go at the top.
 
+## 2026-12-18: The native apps read their live data from new.esug.org, not from CloudFront
+
+**Context:** The iPhone app did not show a company logo added to ApptiveGrid that day: it could not read the live list.
+CloudFront, with its managed SimpleCORS policy, leaves `Access-Control-Allow-Origin` out of its answer to any request
+with a `Priority` header. iOS sends that header, so it refuses the answer and the app silently keeps its bundled copy.
+This affects the conference program too. The OVHcloud copy of the site always sends the CORS header.
+
+**Decision:** The native apps read the companies list and the data folder from `https://new.esug.org/`. The address is
+built into the app, so it has to stay up for as long as those app versions are in use.
+
+**Reason:** It is a one-line change that was tested to work in Apple's web engine, with no change to the AWS
+infrastructure. App versions built earlier still read from CloudFront and stay affected on iOS.
+
 ## 2026-12-18: The Companies page's map shows the world, with every company on it
 
 **Context:** The map of Europe (2026-12-15) left out Base.golf in Argentina and the 9 of 21 companies without a

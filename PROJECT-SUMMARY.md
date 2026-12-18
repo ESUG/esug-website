@@ -969,6 +969,8 @@ The app only reads a public list, so the App Store answer stays "Data Not Collec
 
 - `.github/workflows/deploy-ovh.yml` uploads the built site to OVHcloud Web Hosting over SFTP on every push to `main`,
   once the repository variables are set. Setup steps: `hosting/ovh/README.md`.
-- The AWS deploy stays: the native apps have the CloudFront address built in (`app/services/remote-content.js`).
+- The native apps read their live data from `new.esug.org` (`app/services/remote-content.js`), because the iOS app can't
+  read it from CloudFront (DECISIONS.md 2026-12-18). The AWS deploy stays for now: app versions built before that date
+  have the CloudFront address built in.
 - `hosting/ovh/.htaccess` and `apptivegrid-companies.php` replace what CloudFront does: router fallback, CORS headers, and the
   ApptiveGrid companies list.

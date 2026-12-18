@@ -26,13 +26,13 @@
 
     <h2>In short</h2>
     <p>
-      The Android and iOS apps do not collect, store or share any personal
-      information. They have no user accounts, no analytics, no advertising
-      and no tracking. The same goes for the web version, with one exception:
-      on <code>new.esug.org</code>, we use the web server's access logs, which
-      contain IP addresses, for visitor statistics. Some content is loaded
-      from YouTube and ApptiveGrid, and the companies that host the web
-      version process your IP address. This is described below.
+      The app has no user accounts, no analytics code, no advertising and no
+      tracking, and it does not ask for personal information. The only
+      personal data we keep are the IP addresses in the access logs of our web
+      server, <code>new.esug.org</code>, which we use for visitor statistics. The web version is hosted there, and the Android and
+      iOS apps load updated information from it. Some content is loaded from
+      YouTube and ApptiveGrid, and the companies that host the website process
+      your IP address. This is described below.
     </p>
 
     <h2>What the app does not do</h2>
@@ -50,7 +50,7 @@
       <li>
         It does not store information about you on your device or on any
         server. The exception is the web server's access logs, described
-        under <a href="#web-version">Web version</a>.
+        under <a href="#web-version">Website and updates</a>.
       </li>
     </ul>
 
@@ -71,11 +71,12 @@
     <p>
       The list of companies that use Smalltalk is kept in ApptiveGrid, an
       online database service. When you open the Companies page, the app gets
-      the latest list through our own website. In the Android and iOS apps, and
-      on the copy of the website hosted by Amazon Web Services, your IP address
-      is passed on to ApptiveGrid with that request. The
-      company logos are loaded directly from ApptiveGrid's file storage, which is hosted on Amazon Web Services in
-      the EU. Loading them sends your device's IP address and standard browser
+      the latest list through our own website. On the copy of the website hosted
+      by Amazon Web Services, and in versions of the Android and iOS apps from
+      before 18 December 2026, your IP address is passed on to ApptiveGrid with
+      that request. The company logos are loaded directly from ApptiveGrid's
+      file storage, which is hosted by Amazon Web Services and Scaleway in the
+      EU. Loading them sends your device's IP address and standard browser
       information to that storage, as with any image on the web. We do not
       receive this information.
     </p>
@@ -93,18 +94,21 @@
       privacy policies apply.
     </p>
 
-    <h2 id="web-version">Web version</h2>
+    <h2 id="web-version">Website and updates</h2>
     <p>
-      The web version of the app is hosted in two places. To deliver the
-      pages, each hosting company necessarily processes your IP address.
+      The web version of the app is hosted in two places. The Android and iOS
+      apps also load updated information from our website: the conference
+      program and the list of companies, when you open those pages. To deliver
+      the pages and the updates, each hosting company necessarily processes your IP address.
     </p>
     <ul>
       <li>
         <strong>OVHcloud</strong> hosts <code>new.esug.org</code>. OVHcloud
         keeps access logs of its web servers. They contain the IP address, the
-        time and the requested page of each visit. We use these logs
-        for visitor statistics: to see how many people visit the website and
-        which pages they read. OVHcloud determines how long the logs are kept.
+        time and the requested page of each visit. The Android and iOS apps
+        load their updates from here, so these requests are in the logs too. We
+        use these logs for visitor statistics: to see how many people visit the
+        website and which pages they read. OVHcloud determines how long the logs are kept.
         See
         <a href="https://www.ovhcloud.com/en-ie/personal-data-protection/"
           >OVHcloud's information on personal data protection</a
@@ -112,8 +116,9 @@
       </li>
       <li>
         <strong>Amazon Web Services</strong> (Amazon S3 and CloudFront) hosts
-        a second copy, at <code>d1rvuwcoi81v4t.cloudfront.net</code>. The
-        Android and iOS apps also load updated conference information from it.
+        a second copy, at <code>d1rvuwcoi81v4t.cloudfront.net</code>. Versions
+        of the Android and iOS apps from before 18 December 2026 load their
+        updates from it.
         We have not enabled access logging there, so we do not keep records of
         those visits.
       </li>
@@ -126,7 +131,7 @@
     <p>
       The app itself does not collect or hold personal data about you. The
       only records are the access logs described under
-      <a href="#web-version">Web version</a>. If you have questions or
+      <a href="#web-version">Website and updates</a>. If you have questions or
       concerns, or want to use your rights regarding those logs, please
       contact us at the address below.
     </p>
