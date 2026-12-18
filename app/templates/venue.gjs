@@ -169,7 +169,9 @@ import PageHero from '../components/page-hero';
       except casual passers-by.
     </p>
     <p>
-      From 1 January 2027, smoking and vaping on and near public terraces in Belgium will be prohibited.
+      The Belgian federal government plans to prohibit smoking and vaping on and near public terraces. Originally
+      scheduled to enter into force on 1 January 2027, this measure has been postponed. A new implementation date has
+      not yet been announced.
     </p>
   </article>
 
