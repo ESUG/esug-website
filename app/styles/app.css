@@ -1483,15 +1483,6 @@ a.conference-year-tile:focus-visible {
 
 /* Companies page */
 
-.company-groups h3 {
-  margin-bottom: 0.25rem;
-  color: var(--esug-blue-dark);
-}
-
-.company-note {
-  color: var(--esug-text);
-}
-
 /* A registered company: its logo on the left, its details on the right. */
 .company-card {
   display: flex;

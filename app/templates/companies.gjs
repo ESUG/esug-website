@@ -2,7 +2,7 @@ import { pageTitle } from 'ember-page-title';
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { on } from '@ember/modifier';
-import { oldCompanies, NEW_COMPANY_FORM_URL } from 'esug-2027-app/data/companies';
+import { NEW_COMPANY_FORM_URL } from 'esug-2027-app/data/companies';
 import PageHero from '../components/page-hero';
 import CompanyMap from '../components/company-map';
 import { companyCardId } from '../utils/company-map';
@@ -70,35 +70,6 @@ export default class CompaniesTemplate extends Component {
               {{/if}}
             </div>
           </div>
-        {{/each}}
-      </div>
-
-      <h2 class="page-section-heading">Old Entries</h2>
-      <p>
-        If your company is listed below, please submit it again via the button above.
-      </p>
-      <div class="company-groups">
-        {{#each oldCompanies as |group|}}
-          <h3>{{group.country}}</h3>
-          <ul>
-            {{#each group.companies as |company|}}
-              <li>
-                {{#if company.url}}
-                  <a
-                    href={{company.url}}
-                    class="talk-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{company.name}}</a>
-                {{else}}
-                  {{company.name}}
-                {{/if}}
-                {{#if company.note}}
-                  <span class="company-note">– {{company.note}}</span>
-                {{/if}}
-              </li>
-            {{/each}}
-          </ul>
         {{/each}}
       </div>
     </article>
