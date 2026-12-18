@@ -968,5 +968,5 @@ The app only reads a public list, so the App Store answer stays "Data Not Collec
 - `.github/workflows/deploy-ovh.yml` uploads the built site to OVHcloud Web Hosting over SFTP on every push to `main`,
   once the repository variables are set. Setup steps: `hosting/ovh/README.md`.
 - The AWS deploy stays: the native apps have the CloudFront address built in (`app/services/remote-content.js`).
-- `hosting/ovh/.htaccess` and `companies.php` replace what CloudFront does: router fallback, CORS headers, and the
+- `hosting/ovh/.htaccess` and `apptivegrid-companies.php` replace what CloudFront does: router fallback, CORS headers, and the
   ApptiveGrid companies list.

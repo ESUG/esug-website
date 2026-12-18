@@ -9,7 +9,7 @@ address, so it has to stay up.
 
 - `.htaccess`: page addresses such as `/venue`, caching, and CORS headers for
   the native apps. Does what `infra/cloudfront.tf` does on AWS.
-- `companies.php`: passes on the ApptiveGrid companies list.
+- `apptivegrid-companies.php`: passes on the ApptiveGrid companies list.
 - `known_hosts`: the SFTP server's host keys, so the workflow only sends the
   password to that server. Read with `ssh-keyscan` on 2026-12-18.
 
@@ -34,9 +34,8 @@ address, so it has to stay up.
    The workflow is skipped as long as `OVH_REMOTE_DIR` is not set.
 
 4. Run the "Deploy to OVHcloud" workflow from the Actions tab.
-5. Turn on SSL for `new.esug.org` in the Control Panel. Once
-   <https://new.esug.org> opens without a warning, remove the `#` of the three
-   "HTTPS only" lines in `.htaccess` and push.
+5. Turn on SSL for `new.esug.org` in the Control Panel. `.htaccess` sends every
+   visitor to HTTPS, so the site needs its certificate.
 
 ## Good to know
 

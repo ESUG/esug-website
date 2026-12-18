@@ -35,13 +35,14 @@ jobs:
         run: npm run build
 
       - name: Add the OVHcloud files
-        run: cp hosting/ovh/.htaccess hosting/ovh/companies.php dist/
+        run: cp hosting/ovh/.htaccess hosting/ovh/apptivegrid-companies.php dist/
 
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
-      # Never deletes anything on the server: the hosting plan also holds
-      # other ESUG sites. index.html goes last, so visitors never get a page
+      # Deletes nothing on the server, because the hosting plan also holds
+      # other ESUG sites, except companies.php: the script's old name, which
+      # hides the /companies page. index.html goes last, so visitors never get a page
       # whose scripts are not there yet.
       - name: Upload over SFTP
         env:
@@ -60,5 +61,8 @@ jobs:
           cd "$OVH_REMOTE_DIR"
           mirror --reverse --no-perms --parallel=4 --exclude-glob index.html dist/ .
           put dist/index.html -o index.html
+          set cmd:fail-exit no
+          rm -f companies.php
+          exit 0
           END
           lftp -f "$RUNNER_TEMP/upload.lftp"

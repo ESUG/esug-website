@@ -8,15 +8,15 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
-  # HTTPS only. Remove the "#" of the next three lines once new.esug.org has
-  # its SSL certificate; before that, they would make the site unreachable.
-  # RewriteCond %{SERVER_PORT} =80
-  # RewriteCond %{REQUEST_URI} !^/\.well-known/
-  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # HTTPS only.
+  RewriteCond %{SERVER_PORT} =80
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # The companies list: the one ApptiveGrid path the Companies page reads
-  # (COMPANIES_GRID_PATH in app/services/remote-content.js).
-  RewriteRule ^api/a/6229d48b322a681a3a99ce35/6b1fb6cee353f36f9179baa9/BDOmRVrRfuAzfyGa0wk2MzubjFOjUzUblB0RZ0cU3clqVrSlMSh/grids/Cu4ouEgVOLM/entities$ companies.php [L]
+  # (COMPANIES_GRID_PATH in app/services/remote-content.js). The script must not
+  # have the name of a page: Apache here answers /companies with companies.php.
+  RewriteRule ^api/a/6229d48b322a681a3a99ce35/6b1fb6cee353f36f9179baa9/BDOmRVrRfuAzfyGa0wk2MzubjFOjUzUblB0RZ0cU3clqVrSlMSh/grids/Cu4ouEgVOLM/entities$ apptivegrid-companies.php [L]
 
   # A missing script, style sheet, font, image or data file is a real 404.
   RewriteRule ^(\.well-known|@embroider|api|assets|data|fonts|images)/ - [L]
@@ -35,7 +35,7 @@ DirectoryIndex index.html
   Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_NAME
 
   # The native apps run at https://localhost, so they need CORS headers to
-  # read the data folder. companies.php sends its own.
+  # read the data folder. apptivegrid-companies.php sends its own.
   SetEnvIf Request_URI "^/data/" DATA_FILE
   Header set Access-Control-Allow-Origin "*" env=DATA_FILE
 </IfModule>
