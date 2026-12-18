@@ -104,7 +104,8 @@ const privacyPolicyUrl = Capacitor.isNativePlatform()
 
     <h2 class="page-section-heading">Privacy</h2>
     <p>
-      The app does not collect any personal information. Read the
+      The Android and iOS apps do not collect any personal information. On the website new.esug.org, the web server's
+      access logs are used for visitor statistics. Read the
       <a href={{privacyPolicyUrl}} class="talk-link" target="_blank" rel="noopener noreferrer">privacy policy</a>
       for details.
     </p>
