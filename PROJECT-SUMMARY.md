@@ -962,3 +962,11 @@ companies page embeds), the same way the Conference Program page shows the websi
   `tests/helpers/remote-content.js`.
 
 The app only reads a public list, so the App Store answer stays "Data Not Collected".
+
+## OVHcloud deploy next to AWS (new.esug.org)
+
+- `.github/workflows/deploy-ovh.yml` uploads the built site to OVHcloud Web Hosting over SFTP on every push to `main`,
+  once the repository variables are set. Setup steps: `hosting/ovh/README.md`.
+- The AWS deploy stays: the native apps have the CloudFront address built in (`app/services/remote-content.js`).
+- `hosting/ovh/.htaccess` and `companies.php` replace what CloudFront does: router fallback, CORS headers, and the
+  ApptiveGrid companies list.

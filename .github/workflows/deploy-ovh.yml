@@ -1,0 +1,64 @@
+name: Deploy to OVHcloud
+
+# Puts the site on OVHcloud Web Hosting (new.esug.org). deploy.yml puts the
+# same site on AWS; the two run independently. Setup: hosting/ovh/README.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# One upload at a time, so two pushes in a row don't mix their files.
+concurrency:
+  group: deploy-ovh
+
+jobs:
+  deploy:
+    # Skipped until the repository variables are set.
+    if: vars.OVH_REMOTE_DIR != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Add the OVHcloud files
+        run: cp hosting/ovh/.htaccess hosting/ovh/companies.php dist/
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      # Never deletes anything on the server: the hosting plan also holds
+      # other ESUG sites. index.html goes last, so visitors never get a page
+      # whose scripts are not there yet.
+      - name: Upload over SFTP
+        env:
+          OVH_SFTP_HOST: ${{ vars.OVH_SFTP_HOST }}
+          OVH_SFTP_USER: ${{ vars.OVH_SFTP_USER }}
+          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR }}
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          cat > "$RUNNER_TEMP/upload.lftp" <<END
+          set cmd:fail-exit yes
+          set net:max-retries 3
+          set net:timeout 30
+          set sftp:auto-confirm no
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/hosting/ovh/known_hosts"
+          open --env-password -u "$OVH_SFTP_USER" "sftp://$OVH_SFTP_HOST"
+          cd "$OVH_REMOTE_DIR"
+          mirror --reverse --no-perms --parallel=4 --exclude-glob index.html dist/ .
+          put dist/index.html -o index.html
+          END
+          lftp -f "$RUNNER_TEMP/upload.lftp"

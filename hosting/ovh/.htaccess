@@ -1,0 +1,41 @@
+# Apache settings for the site on OVHcloud Web Hosting. They do what
+# infra/cloudfront.tf does on AWS. .github/workflows/deploy-ovh.yml puts this
+# file next to the built site; see README.md in this folder.
+
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # HTTPS only. Remove the "#" of the next three lines once new.esug.org has
+  # its SSL certificate; before that, they would make the site unreachable.
+  # RewriteCond %{SERVER_PORT} =80
+  # RewriteCond %{REQUEST_URI} !^/\.well-known/
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # The companies list: the one ApptiveGrid path the Companies page reads
+  # (COMPANIES_GRID_PATH in app/services/remote-content.js).
+  RewriteRule ^api/a/6229d48b322a681a3a99ce35/6b1fb6cee353f36f9179baa9/BDOmRVrRfuAzfyGa0wk2MzubjFOjUzUblB0RZ0cU3clqVrSlMSh/grids/Cu4ouEgVOLM/entities$ companies.php [L]
+
+  # A missing script, style sheet, font, image or data file is a real 404.
+  RewriteRule ^(\.well-known|@embroider|api|assets|data|fonts|images)/ - [L]
+
+  # Every other path that is not a file, such as /venue, is a page of the
+  # app: the Ember router in index.html handles it.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Browsers check for a newer version each time, except for assets/, where
+  # a changed file gets a new name.
+  SetEnvIf Request_URI "^/assets/" HASHED_NAME
+  Header set Cache-Control "no-cache" env=!HASHED_NAME
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_NAME
+
+  # The native apps run at https://localhost, so they need CORS headers to
+  # read the data folder. companies.php sends its own.
+  SetEnvIf Request_URI "^/data/" DATA_FILE
+  Header set Access-Control-Allow-Origin "*" env=DATA_FILE
+</IfModule>
