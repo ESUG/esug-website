@@ -116,7 +116,7 @@ import PageHero from '../components/page-hero';
           target="_blank"
           rel="noopener noreferrer"
         >Motel One Brussels</a>
-        is a partner hotel with a 10% discount for ESUG participants.
+        is a partner hotel with a 12% discount for ESUG participants.
       </p>
       <p>
         The hotel is located in the centre of Brussels, close to the Parc/Park metro station, where metro line 5 brings you
